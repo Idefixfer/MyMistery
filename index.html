@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FAF7F2">
 <link rel="manifest" href="./manifest.json">
-<title>MyMystery · v0.6</title>
+<title>MyMystery · v0.7</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -455,7 +455,7 @@ label.lbl {
 
   <!-- PANTALLA INICIAL EN BLANCO (ESTILO GAME BOY) -->
   <section id="consoleEmptyScreen" class="console-empty">
-    <span class="console-badge">🎮 Consola de misterios · v0.6</span>
+    <span class="console-badge">🎮 Consola de misterios · v0.7</span>
     <h1>MyMystery</h1>
     <p>Carga una tarjeta de juego (<code>.json</code>) desde tu dispositivo y empieza la partida al instante. Sin datos acumulados.</p>
 
@@ -484,14 +484,14 @@ label.lbl {
       <div id="emptyLoadStatus" class="status-msg" style="margin-top:12px;"></div>
     </div>
 
-    <div class="version-foot">MyMystery · v0.6 · 100 % local en memoria</div>
+    <div class="version-foot">MyMystery · v0.7 · Autoguardado anti-recargas</div>
   </section>
 
   <!-- INTERFAZ ACTIVA CUANDO HAY UNA TARJETA CARGADA -->
   <div id="consoleActiveScreen" class="hidden">
     <header class="hero">
       <div class="hero-top">
-        <span class="brand-pill">🎮 MyMystery · v0.6</span>
+        <span class="brand-pill">🎮 MyMystery · v0.7</span>
         <div class="row" style="gap:6px;">
           <label class="btn soft small" style="cursor:pointer;">
             <span>📂 Cambiar tarjeta</span>
@@ -672,7 +672,7 @@ label.lbl {
         <div class="row" style="justify-content:space-between; align-items:flex-start; margin-bottom:6px">
           <div>
             <h2>Tarjeta cargada</h2>
-            <p class="sub" style="margin-bottom:8px">MyMystery funciona como una consola: no guarda biblioteca en el dispositivo. Al expulsar la tarjeta o cerrar, todo queda limpio.</p>
+            <p class="sub" style="margin-bottom:8px">MyMystery no acumula bibliotecas de tarjetas: solo guarda la partida activa temporalmente para que no la pierdas si recargas la página por error. Al expulsar o cambiar de tarjeta, todo se borra.</p>
           </div>
           <span class="badge sage">En memoria</span>
         </div>
@@ -747,9 +747,45 @@ label.lbl {
 (function(){
 'use strict';
 
-/* Estado 100% en memoria (estilo Game Boy: sin biblioteca persistente en localStorage) */
+/* Estado persistido SOLO mientras la tarjeta está activa (anti-recargas accidentales).
+   Se borra por completo al expulsar la tarjeta, cambiar de tarjeta o reiniciar. */
+const SESSION_KEY = 'mymystery_active_session_v1';
 let activeCard = null;
 let state = null;
+
+function saveSession() {
+  try {
+    if (!activeCard || !state) {
+      localStorage.removeItem(SESSION_KEY);
+      return;
+    }
+    localStorage.setItem(SESSION_KEY, JSON.stringify({
+      activeCard,
+      state,
+      savedAt: Date.now()
+    }));
+  } catch (e) {}
+}
+
+function clearSession() {
+  try { localStorage.removeItem(SESSION_KEY); } catch (e) {}
+}
+
+function loadSession() {
+  try {
+    const raw = localStorage.getItem(SESSION_KEY);
+    if (!raw) return false;
+    const parsed = JSON.parse(raw);
+    if (!parsed || !parsed.activeCard || !parsed.state) return false;
+    const err = validateCard(parsed.activeCard);
+    if (err) { clearSession(); return false; }
+    activeCard = normalizeCard(parsed.activeCard);
+    state = parsed.state;
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
 
 const $ = id => document.getElementById(id);
 
@@ -980,6 +1016,7 @@ function loadCardFromString(raw, statusTargetId) {
     }
     activeCard = normalizeCard(parsed);
     state = createFreshState(activeCard);
+    saveSession();
     $('consoleEmptyScreen').classList.add('hidden');
     $('consoleActiveScreen').classList.remove('hidden');
     initActiveMetaUI();
@@ -1010,7 +1047,7 @@ $('inputLoadCardActive').addEventListener('change', e => {
 
 function initActiveMetaUI() {
   const M = activeCard.meta;
-  document.title = M.title + ' · MyMystery v0.6';
+  document.title = M.title + ' · MyMystery v0.7';
   $('uiEyebrow').textContent = M.eyebrow;
   $('uiTitle').textContent = M.title;
   $('uiSubtitle').textContent = M.subtitle || (activeCard.characters.length + ' personajes · Hasta ' + M.maxClues + ' pistas');
@@ -1036,6 +1073,7 @@ $('btnResetMatch').addEventListener('click', () => {
   state.players.forEach((p, i) => {
     if (saved[i]) { p.name = saved[i].name; p.phone = saved[i].phone; }
   });
+  saveSession();
   renderAll();
   setStatus('setupStatus', '✓ Partida reiniciada manteniendo nombres y teléfonos.');
 });
@@ -1044,7 +1082,8 @@ $('btnEjectCard').addEventListener('click', () => {
   if (!confirm('¿Expulsar la tarjeta actual y volver a la pantalla inicial en blanco de MyMystery?')) return;
   activeCard = null;
   state = null;
-  document.title = 'MyMystery · v0.6';
+  clearSession();
+  document.title = 'MyMystery · v0.7';
   $('consoleActiveScreen').classList.add('hidden');
   $('consoleEmptyScreen').classList.remove('hidden');
   setStatus('emptyLoadStatus', '');
@@ -1098,6 +1137,7 @@ $('introStoryText').addEventListener('input', () => {
   if (!state) return;
   state.introStory = $('introStoryText').value;
   $('btnSendIntroWA').href = waUrl('', state.introStory);
+  saveSession();
 });
 $('btnCopyIntro').addEventListener('click', async () => {
   const ok = await copyTextToClipboard($('introStoryText').value);
@@ -1124,7 +1164,7 @@ function renderPlayersSetup() {
     nameInp.className = 'field';
     nameInp.placeholder = 'Nombre jugador ' + (idx + 1);
     nameInp.value = p.name;
-    nameInp.addEventListener('input', () => { p.name = nameInp.value; });
+    nameInp.addEventListener('input', () => { p.name = nameInp.value; saveSession(); });
 
     const phoneWrap = document.createElement('div');
     phoneWrap.className = 'phone-col';
@@ -1133,7 +1173,7 @@ function renderPlayersSetup() {
     phoneInp.type = 'tel';
     phoneInp.placeholder = 'Teléfono (ej. 600123123)';
     phoneInp.value = p.phone;
-    phoneInp.addEventListener('input', () => { p.phone = phoneInp.value; });
+    phoneInp.addEventListener('input', () => { p.phone = phoneInp.value; saveSession(); });
     phoneWrap.appendChild(phoneInp);
 
     const tag = document.createElement('span');
@@ -1159,11 +1199,12 @@ $('btnApplyCount').addEventListener('click', () => {
   }
   state.players = current;
   state.started = false;
+  saveSession();
   renderPlayersSetup();
   setStatus('setupStatus', 'Lista ajustada a ' + n + ' jugadores.');
 });
 
-$('hostName').addEventListener('input', () => { if (state) state.hostName = $('hostName').value; });
+$('hostName').addEventListener('input', () => { if (state) { state.hostName = $('hostName').value; saveSession(); } });
 
 $('btnDemoNames').addEventListener('click', () => {
   if (!state) return;
@@ -1171,6 +1212,7 @@ $('btnDemoNames').addEventListener('click', () => {
   state.players.forEach((p, i) => {
     if (!p.name.trim()) p.name = demos[i] || ('Invitado ' + (i + 1));
   });
+  saveSession();
   renderPlayersSetup();
   setStatus('setupStatus', 'Nombres de prueba añadidos. Ya puedes sortear.');
 });
@@ -1208,6 +1250,7 @@ $('btnStartGame').addEventListener('click', () => {
   state.votes = {};
   state.revealed = false;
   state.started = true;
+  saveSession();
 
   switchTab('tab-assign');
   setStatus('assignStatus', '✓ Sorteo completado en secreto. El culpable NO se muestra en esta pantalla.');
@@ -1393,6 +1436,7 @@ $('btnNextClue').addEventListener('click', () => {
   const num = state.clues.length + 1;
   const text = generateClueText(num);
   state.clues.push({ num, text, at: new Date().toLocaleTimeString('es-ES', { hour:'2-digit', minute:'2-digit' }) });
+  saveSession();
   renderClues();
   setStatus('clueStatus', 'Pista ' + num + '/' + M.maxClues + ' generada. Lista para enviar al grupo de WhatsApp.');
 });
@@ -1478,6 +1522,7 @@ $('btnAddInbox').addEventListener('click', () => {
     at: new Date().toLocaleTimeString('es-ES', { hour:'2-digit', minute:'2-digit' })
   });
   $('inboxText').value = '';
+  saveSession();
   renderInbox();
   setStatus('inboxStatus', '✓ Mensaje registrado en el buzón para las siguientes pistas.');
 });
@@ -1543,7 +1588,7 @@ function renderVote() {
       sel.appendChild(opt);
     });
 
-    sel.addEventListener('change', () => { state.votes[p.id] = sel.value; });
+    sel.addEventListener('change', () => { state.votes[p.id] = sel.value; saveSession(); });
     row.append(label, sel);
     root.appendChild(row);
   });
@@ -1584,6 +1629,7 @@ $('btnReveal').addEventListener('click', () => {
   if (!state || !state.started) return;
   if (!confirm('¿Seguro que quieres revelar ya al culpable y el resultado final?')) return;
   state.revealed = true;
+  saveSession();
   renderReveal();
 });
 
@@ -1711,7 +1757,7 @@ function buildMasterStoryPrompt() {
 
   return [
     'Eres un diseñador experto en juegos de misterio en grupo por WhatsApp.',
-    'Genera UNA nueva tarjeta de juego completa y 100 % compatible con la app MyMystery v0.6.',
+    'Genera UNA nueva tarjeta de juego completa y 100 % compatible con la app MyMystery v0.7.',
     '',
     'ENTREGA COMO ARCHIVO DESCARGABLE (.JSON):',
     '- Proporciona el resultado SIEMPRE como un archivo .json descargable (por ejemplo, <identificador-en-kebab-case>.json), evitando imprimir todo el JSON largo como texto suelto en pantalla.',
@@ -1736,7 +1782,7 @@ function buildMasterStoryPrompt() {
     'ESTRUCTURA JSON EXACTA:',
     '{',
     '  "format": "mymystery-card",',
-    '  "schemaVersion": "0.6",',
+    '  "schemaVersion": "0.7",',
     '  "meta": {',
     '    "id": "identificador-unico-en-kebab-case",',
     '    "eyebrow": "Subtítulo corto · Misterio",',
@@ -1897,6 +1943,17 @@ function renderAll() {
   renderInbox();
   renderVote();
 }
+
+/* Restaurar partida activa si se recargó la página por accidente */
+if (loadSession()) {
+  $('consoleEmptyScreen').classList.add('hidden');
+  $('consoleActiveScreen').classList.remove('hidden');
+  initActiveMetaUI();
+  renderAll();
+  setTimeout(updateTabEdgeIndicators, 60);
+  setStatus('introStatus', '✓ Partida restaurada tras la recarga («' + activeCard.meta.title + '»).');
+}
+
 
 if ('serviceWorker' in navigator && window.isSecureContext !== false) {
   window.addEventListener('load', () => {
