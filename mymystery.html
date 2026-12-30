@@ -1,0 +1,1902 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FAF7F2">
+<title>MyMystery · v0.6</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #FAF7F2;
+  --surface: #FFFFFF;
+  --surface-alt: #F3EDE2;
+  --text: #2A241E;
+  --muted: #6E6256;
+  --accent: #C85A32;
+  --accent-dark: #A64622;
+  --sage: #587B65;
+  --sage-soft: #EBF1ED;
+  --mustard: #D99B26;
+  --mustard-soft: #FBF3E1;
+  --border: #E6DDD0;
+  --danger: #B93A32;
+  --danger-soft: #FBECEB;
+  --shadow: 0 8px 24px rgba(42, 36, 30, 0.06);
+  --radius: 20px;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, .serif {
+  font-family: "Fraunces", Georgia, serif;
+  letter-spacing: -0.02em;
+}
+button, input, textarea, select { font: inherit; }
+button { cursor: pointer; touch-action: manipulation; }
+
+.app {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: env(safe-area-inset-top) 16px calc(92px + env(safe-area-inset-bottom));
+}
+
+/* Empty Console Screen (Game Boy style) */
+.console-empty {
+  text-align: center;
+  padding: 56px 18px 40px;
+}
+.console-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--accent);
+  background: #F7EAE4;
+  padding: 5px 14px;
+  border-radius: 99px;
+}
+.console-empty h1 {
+  font-size: clamp(2.3rem, 7vw, 3.2rem);
+  margin: 14px 0 6px;
+  color: var(--text);
+  line-height: 1.05;
+}
+.console-empty p {
+  margin: 0 auto 28px;
+  max-width: 440px;
+  color: var(--muted);
+  font-size: 0.96rem;
+}
+.cartridge-slot {
+  background: var(--surface);
+  border: 2px dashed #D7CBB9;
+  border-radius: 26px;
+  padding: 34px 22px;
+  max-width: 480px;
+  margin: 0 auto;
+  box-shadow: var(--shadow);
+}
+.cartridge-icon {
+  font-size: 2.8rem;
+  margin-bottom: 10px;
+}
+.version-foot {
+  margin-top: 26px;
+  font-size: 0.76rem;
+  color: var(--muted);
+  opacity: 0.8;
+}
+
+/* Active Game Header */
+.hero {
+  text-align: center;
+  padding: 20px 8px 8px;
+}
+.hero-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.brand-pill {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.eyebrow {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--accent);
+  background: #F7EAE4;
+  padding: 4px 12px;
+  border-radius: 99px;
+}
+.hero h1 {
+  font-size: clamp(1.9rem, 5.8vw, 2.6rem);
+  margin: 10px 0 6px;
+  color: var(--text);
+  line-height: 1.08;
+}
+.hero p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.94rem;
+}
+.hero-actions {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+/* Tabs con indicadores > / < pegados arriba por fuera sin tapar pestañas */
+.tabs-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding-top: 15px;
+  margin: 6px 0 18px;
+}
+.tabs {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  gap: 6px;
+  background: var(--surface-alt);
+  padding: 5px;
+  border-radius: 16px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  border: 1px solid var(--border);
+}
+.tabs::-webkit-scrollbar { display: none; }
+.tab-edge-mark {
+  position: absolute;
+  top: 0;
+  background: none;
+  border: none;
+  box-shadow: none;
+  color: var(--accent);
+  font-size: 0.9rem;
+  font-weight: 800;
+  line-height: 1;
+  padding: 1px 4px;
+  z-index: 2;
+  opacity: 0.85;
+}
+.tab-edge-mark.left { left: 6px; }
+.tab-edge-mark.right { right: 6px; }
+.tab-btn {
+  flex: 1;
+  min-width: fit-content;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-weight: 700;
+  font-size: 0.85rem;
+  padding: 9px 12px;
+  border-radius: 12px;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+}
+.tab-btn.active {
+  background: var(--surface);
+  color: var(--accent);
+  box-shadow: 0 2px 8px rgba(42, 36, 30, 0.08);
+}
+
+/* Cards */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow);
+}
+.card h2 {
+  margin: 0 0 6px;
+  font-size: 1.35rem;
+}
+.card p.sub {
+  margin: 0 0 14px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  padding: 3px 10px;
+  border-radius: 99px;
+  background: var(--surface-alt);
+  color: var(--muted);
+}
+.badge.accent { background: #F7EAE4; color: var(--accent); }
+.badge.sage { background: var(--sage-soft); color: var(--sage); }
+.badge.mustard { background: var(--mustard-soft); color: #96660B; }
+
+/* Fields & Buttons */
+.field {
+  width: 100%;
+  background: #FCFBF8;
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 12px;
+  padding: 10px 12px;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.field:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(200, 90, 50, 0.14);
+}
+label.lbl {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--muted);
+  margin: 0 0 5px;
+}
+.row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.grow { flex: 1; min-width: 160px; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 12px;
+  padding: 10px 15px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-decoration: none;
+  transition: transform 0.1s, background 0.15s, border-color 0.15s;
+}
+.btn:active { transform: scale(0.98); }
+.btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.btn.primary:hover { background: var(--accent-dark); }
+.btn.sage {
+  background: var(--sage);
+  border-color: var(--sage);
+  color: #fff;
+}
+.btn.soft {
+  background: var(--surface-alt);
+  border-color: var(--border);
+}
+.btn.danger {
+  background: var(--danger-soft);
+  border-color: #ECCAC7;
+  color: var(--danger);
+}
+.btn.wa {
+  background: #1F8E52;
+  border-color: #1F8E52;
+  color: #fff;
+}
+.btn.small {
+  padding: 6px 11px;
+  font-size: 0.8rem;
+  border-radius: 10px;
+}
+.btn.big {
+  padding: 13px 22px;
+  font-size: 1rem;
+  border-radius: 14px;
+}
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+/* Player rows */
+.player-item {
+  display: grid;
+  grid-template-columns: 52px 1.2fr 1fr auto;
+  gap: 8px;
+  align-items: center;
+  padding: 10px;
+  border-bottom: 1px solid var(--border);
+}
+.player-item:last-child { border-bottom: none; }
+.code-pill {
+  font-weight: 800;
+  font-size: 0.78rem;
+  text-align: center;
+  background: var(--surface-alt);
+  color: var(--text);
+  padding: 6px 4px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+}
+@media (max-width: 620px) {
+  .player-item { grid-template-columns: 48px 1fr; }
+  .player-item .phone-col { grid-column: 1 / -1; }
+}
+
+/* Assign table */
+.assign-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+.assign-row:last-child { border-bottom: none; }
+.assign-info { flex: 1; min-width: 200px; }
+.assign-name { font-weight: 800; font-size: 0.98rem; }
+.assign-char { font-size: 0.84rem; color: var(--muted); }
+
+/* Clue card */
+.clue-card {
+  background: #FFFDF9;
+  border: 1px solid var(--border);
+  border-left: 5px solid var(--accent);
+  border-radius: 16px;
+  padding: 15px 16px;
+  margin-bottom: 12px;
+}
+.clue-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+.clue-text {
+  margin: 0 0 10px;
+  font-size: 0.96rem;
+  white-space: pre-wrap;
+}
+
+/* Inbox note */
+.note-item {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  font-size: 0.88rem;
+}
+.note-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--muted);
+  margin-bottom: 4px;
+  flex-wrap: wrap;
+}
+
+/* Vote row */
+.vote-row {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 10px;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+.vote-row:last-child { border-bottom: none; }
+
+/* Reveal box */
+.reveal-box {
+  background: linear-gradient(135deg, #2A241E 0%, #3F3329 100%);
+  color: #FAF7F2;
+  border-radius: 20px;
+  padding: 22px;
+  margin-top: 14px;
+}
+.reveal-box h2 { color: #F2C97D; margin: 0 0 8px; }
+.reveal-box p { color: #E8DFD3; margin: 6px 0; }
+.reveal-highlight {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.16);
+  border-radius: 14px;
+  padding: 12px 14px;
+  margin-top: 12px;
+}
+
+.status-msg {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--sage);
+  min-height: 1.2em;
+  margin-top: 8px;
+}
+.hidden { display: none !important; }
+.notice {
+  background: var(--mustard-soft);
+  border: 1px solid #EBD39D;
+  color: #6B4908;
+  border-radius: 14px;
+  padding: 12px 14px;
+  font-size: 0.86rem;
+  margin-bottom: 14px;
+}
+.notice strong { color: #4A3203; }
+</style>
+</head>
+<body>
+<main class="app">
+
+  <!-- PANTALLA INICIAL EN BLANCO (ESTILO GAME BOY) -->
+  <section id="consoleEmptyScreen" class="console-empty">
+    <span class="console-badge">🎮 Consola de misterios · v0.6</span>
+    <h1>MyMystery</h1>
+    <p>Carga una tarjeta de juego (<code>.json</code>) desde tu dispositivo y empieza la partida al instante. Sin datos acumulados.</p>
+
+    <div class="cartridge-slot">
+      <div class="cartridge-icon">🃏</div>
+      <h2 style="margin:0 0 6px; font-size:1.3rem;">Ninguna tarjeta cargada</h2>
+      <p style="margin:0 0 18px; font-size:0.88rem; color:var(--muted);">Selecciona un archivo de historia <code>.json</code> compatible para insertar el cartucho.</p>
+      <div style="display:flex; flex-direction:column; gap:10px; align-items:center;">
+        <label class="btn primary big" style="cursor:pointer; width:100%; max-width:320px;">
+          <span>📂 Cargar tarjeta de juego</span>
+          <input id="inputLoadCardEmpty" type="file" accept=".json,application/json" style="display:none;">
+        </label>
+        <button id="btnTogglePasteJson" class="btn soft big" type="button" style="width:100%; max-width:320px;">📋 Pegar JSON desde portapapeles</button>
+        <button id="btnOpenPromptGen" class="btn soft big" type="button" style="width:100%; max-width:320px;">✨ Generar nueva historia</button>
+      </div>
+
+      <div id="pasteJsonPanel" class="hidden" style="margin-top:14px; text-align:left; background:#FCFBF8; border:1px solid var(--border); border-radius:16px; padding:12px;">
+        <label class="lbl" for="pasteJsonTextarea">Pega aquí el contenido JSON de la tarjeta</label>
+        <textarea id="pasteJsonTextarea" rows="6" class="field" style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:0.78rem;" placeholder='{"format":"mymystery-card", ...}'></textarea>
+        <div class="row" style="margin-top:8px; justify-content:space-between;">
+          <button id="btnPasteFromClipboardAuto" class="btn soft small" type="button">📥 Leer portapapeles</button>
+          <button id="btnLoadPastedJson" class="btn primary small" type="button">▶ Cargar tarjeta pegada</button>
+        </div>
+      </div>
+
+      <div id="emptyLoadStatus" class="status-msg" style="margin-top:12px;"></div>
+    </div>
+
+    <div class="version-foot">MyMystery · v0.6 · 100 % local en memoria</div>
+  </section>
+
+  <!-- INTERFAZ ACTIVA CUANDO HAY UNA TARJETA CARGADA -->
+  <div id="consoleActiveScreen" class="hidden">
+    <header class="hero">
+      <div class="hero-top">
+        <span class="brand-pill">🎮 MyMystery · v0.6</span>
+        <div class="row" style="gap:6px;">
+          <label class="btn soft small" style="cursor:pointer;">
+            <span>📂 Cambiar tarjeta</span>
+            <input id="inputLoadCardActive" type="file" accept=".json,application/json" style="display:none;">
+          </label>
+          <button id="btnQuickPasteActive" class="btn soft small" type="button">📋 Pegar JSON</button>
+        </div>
+      </div>
+      <span id="uiEyebrow" class="eyebrow"></span>
+      <h1 id="uiTitle"></h1>
+      <p id="uiSubtitle"></p>
+      <div class="hero-actions">
+        <button id="btnResetMatch" class="btn soft small" type="button">🔄 Reiniciar esta tarjeta</button>
+        <button id="btnEjectCard" class="btn danger small" type="button">⏏️ Expulsar tarjeta</button>
+      </div>
+    </header>
+
+    <div class="tabs-wrap">
+      <button id="tabScrollLeft" class="tab-edge-mark left hidden" type="button" title="Desplazar a la izquierda" aria-label="Desplazar a la izquierda">&lt;</button>
+      <nav class="tabs" id="tabsBar" role="tablist" aria-label="Secciones de la partida">
+        <button class="tab-btn active" data-tab="tab-story">1. Historia</button>
+        <button class="tab-btn" data-tab="tab-setup">2. Jugadores</button>
+        <button class="tab-btn" data-tab="tab-assign">3. Reparto WA</button>
+        <button class="tab-btn" data-tab="tab-clues" id="tabBtnClues">4. Pistas</button>
+        <button class="tab-btn" data-tab="tab-inbox">5. Buzón</button>
+        <button class="tab-btn" data-tab="tab-vote">6. Votación</button>
+        <button class="tab-btn" data-tab="tab-card">7. Tarjeta</button>
+      </nav>
+      <button id="tabScrollRight" class="tab-edge-mark right" type="button" title="Desplazar a la derecha" aria-label="Desplazar a la derecha">&gt;</button>
+    </div>
+
+    <!-- TAB 1: HISTORIA INICIAL -->
+    <section id="tab-story" class="tab-panel">
+      <div class="card" style="border-left:6px solid var(--accent); background:linear-gradient(155deg, #FFFDF7 0%, #FDF2E6 100%);">
+        <div class="row" style="justify-content:space-between; align-items:flex-start; margin-bottom:6px">
+          <div>
+            <h2>Historia inicial para el grupo</h2>
+            <p class="sub" style="margin-bottom:8px">Envíala <strong>primero al grupo de WhatsApp</strong> para poner a todos en situación antes de repartir personajes.</p>
+          </div>
+          <span class="badge mustard">Contexto</span>
+        </div>
+        <textarea id="introStoryText" rows="11" class="field" style="font-size:0.88rem; line-height:1.45;"></textarea>
+        <div class="row" style="margin-top:10px; justify-content:space-between">
+          <div class="row">
+            <a id="btnSendIntroWA" class="btn wa small" target="_blank" rel="noopener noreferrer" href="#">📲 Enviar historia al grupo WA</a>
+            <button id="btnCopyIntro" class="btn soft small" type="button">📋 Copiar historia</button>
+          </div>
+          <button id="btnGoPlayersFromStory" class="btn primary small" type="button">Ir a Jugadores →</button>
+        </div>
+        <div id="introStatus" class="status-msg"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: JUGADORES -->
+    <section id="tab-setup" class="tab-panel hidden">
+      <div class="card">
+        <h2>Configuración de la partida</h2>
+        <p id="uiPlayersSub" class="sub"></p>
+        <div class="row" style="margin-bottom:14px">
+          <div style="min-width:140px">
+            <label class="lbl" for="numPlayers">Número de jugadores</label>
+            <input id="numPlayers" type="number" min="4" max="25" value="20" class="field">
+          </div>
+          <div class="grow">
+            <label class="lbl" for="hostName">Tu nombre (si también juegas)</label>
+            <input id="hostName" type="text" placeholder="Ej. Organizador" class="field">
+          </div>
+          <div style="align-self:flex-end">
+            <button id="btnApplyCount" class="btn soft" type="button">Ajustar lista</button>
+          </div>
+        </div>
+
+        <div class="notice">
+          <strong>Modo a ciegas para el organizador:</strong> cuando pulses <em>«Sortear personajes y culpable en secreto»</em>, la app <strong>no te mostrará</strong> quién es el culpable ni sus códigos de contraataque. Cada jugador recibirá su ficha y su código (<code>J01</code>, <code>J02</code>…) por WhatsApp.
+        </div>
+
+        <div id="playersList"></div>
+
+        <div class="row" style="margin-top:16px; justify-content:space-between">
+          <button id="btnDemoNames" class="btn soft small" type="button">Rellenar nombres de prueba</button>
+          <button id="btnStartGame" class="btn primary" type="button">🎲 Sortear personajes y culpable en secreto</button>
+        </div>
+        <div id="setupStatus" class="status-msg"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: REPARTO WA -->
+    <section id="tab-assign" class="tab-panel hidden">
+      <div class="card">
+        <div class="row" style="justify-content:space-between; align-items:flex-start">
+          <div>
+            <h2>Reparto de fichas por WhatsApp</h2>
+            <p class="sub">Pulsa <strong>Abrir chat WA</strong> para enviar a cada persona su ficha sin ver en pantalla su rol secreto.</p>
+          </div>
+          <span id="assignBadge" class="badge sage">Sin sortear</span>
+        </div>
+
+        <div class="notice">
+          <strong>¿Cómo juega el culpable sin delatarse?</strong> En su mensaje de WhatsApp ya lleva <strong>3 excusas</strong> adaptadas a su personaje y <strong>2 códigos secretos</strong> de un solo uso para añadir al final de cualquier mensaje en el grupo del juego. La app los detecta en el <em>Buzón</em> sin decirte quién los envió.
+        </div>
+
+        <div id="assignList"></div>
+
+        <div class="row" style="margin-top:16px; justify-content:space-between">
+          <button id="btnCopyMaster" class="btn soft small" type="button">📋 Copiar lista Jugador ↔ Personaje</button>
+          <button id="btnGoClues" class="btn primary" type="button">Ir a las pistas →</button>
+        </div>
+        <div id="assignStatus" class="status-msg"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: PISTAS -->
+    <section id="tab-clues" class="tab-panel hidden">
+      <div class="card">
+        <div class="row" style="justify-content:space-between; align-items:flex-start">
+          <div>
+            <h2>Pistas de la partida</h2>
+            <p id="uiCluesSub" class="sub"></p>
+          </div>
+          <span id="clueCountBadge" class="badge accent">0 / 10</span>
+        </div>
+
+        <div class="row" style="margin-bottom:14px">
+          <button id="btnNextClue" class="btn primary" type="button">🔎 Generar siguiente pista</button>
+          <button id="btnCopyAllClues" class="btn soft" type="button">📋 Copiar todas</button>
+        </div>
+        <div id="clueStatus" class="status-msg"></div>
+        <div id="cluesList"></div>
+      </div>
+    </section>
+
+    <!-- TAB 5: BUZÓN -->
+    <section id="tab-inbox" class="tab-panel hidden">
+      <div class="card">
+        <h2>Buzón del grupo de WhatsApp</h2>
+        <p class="sub">Copia y pega aquí cualquier pregunta, teoría o sospecha del grupo (con el código <code>J01</code>, <code>J02</code>… en mayúsculas o minúsculas). Muestra qué <strong>personaje</strong> lo envió, pero nunca revela quién es el culpable ni si activó un código secreto.</p>
+
+        <label class="lbl" for="inboxText">Mensaje copiado del grupo</label>
+        <textarea id="inboxText" rows="3" class="field" placeholder="Ej.: ¿Por qué nadie comprobó el pasillo del despacho? j07"></textarea>
+
+        <div class="row" style="margin-top:10px; justify-content:space-between">
+          <span class="badge mustard">Detección silenciosa de códigos</span>
+          <button id="btnAddInbox" class="btn primary" type="button">📥 Registrar en el buzón</button>
+        </div>
+        <div id="inboxStatus" class="status-msg"></div>
+
+        <h3 style="margin:20px 0 8px; font-size:1.05rem">Aportes registrados</h3>
+        <div id="inboxList"></div>
+      </div>
+    </section>
+
+    <!-- TAB 6: VOTACIÓN -->
+    <section id="tab-vote" class="tab-panel hidden">
+      <div class="card">
+        <h2>Votación final</h2>
+        <p class="sub">Anota a qué personaje vota cada jugador. Después pulsa revelar para descubrir al culpable, el recuento y el desenlace.</p>
+
+        <div class="row" style="margin-bottom:14px">
+          <a id="btnOpenVoteWA" class="btn wa small" target="_blank" rel="noopener noreferrer" href="#">📲 Avisar al grupo: ¡se abre la votación!</a>
+          <button id="btnCopyOpenVote" class="btn soft small" type="button">📋 Copiar aviso</button>
+        </div>
+
+        <div id="voteList"></div>
+
+        <div class="row" style="margin-top:16px; justify-content:space-between">
+          <button id="btnCountVotes" class="btn soft" type="button">📊 Ver recuento</button>
+          <button id="btnReveal" class="btn primary" type="button">🕵️ Revelar culpable y resultado</button>
+        </div>
+        <div id="voteStatus" class="status-msg"></div>
+        <div id="voteSummary" style="margin-top:14px"></div>
+        <div id="revealContainer"></div>
+      </div>
+    </section>
+
+    <!-- TAB 7: INFO DE LA TARJETA -->
+    <section id="tab-card" class="tab-panel hidden">
+      <div class="card" style="border-left:5px solid var(--sage); background:#FAFDFB;">
+        <div class="row" style="justify-content:space-between; align-items:flex-start; margin-bottom:6px">
+          <div>
+            <h2>Tarjeta cargada</h2>
+            <p class="sub" style="margin-bottom:8px">MyMystery funciona como una consola: no guarda biblioteca en el dispositivo. Al expulsar la tarjeta o cerrar, todo queda limpio.</p>
+          </div>
+          <span class="badge sage">En memoria</span>
+        </div>
+        <div id="cardInfoDetails" style="font-size:0.9rem; color:var(--text);"></div>
+        <div class="row" style="margin-top:14px; gap:8px; flex-wrap:wrap;">
+          <button id="btnExportCardCopy" class="btn sage small" type="button">💾 Guardar tarjeta como archivo (.json)</button>
+          <button id="btnCopyCardJson" class="btn soft small" type="button">📋 Copiar JSON al portapapeles</button>
+          <button id="btnOpenPromptFromCard" class="btn soft small" type="button">✨ Generar nueva historia</button>
+        </div>
+        <div id="cardStatus" class="status-msg"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- MODAL: GENERADOR DE PROMPT PARA NUEVAS HISTORIAS -->
+  <div id="promptGenModal" class="hidden" style="position:fixed; inset:0; background:rgba(42,36,30,0.48); backdrop-filter:blur(4px); z-index:999; display:flex; align-items:center; justify-content:center; padding:16px;">
+    <section class="card" role="dialog" aria-modal="true" aria-labelledby="promptGenTitle" style="width:100%; max-width:680px; max-height:90vh; overflow-y:auto; margin:0; position:relative;">
+      <div class="row" style="justify-content:space-between; align-items:flex-start; margin-bottom:8px;">
+        <div>
+          <span class="badge accent" style="margin-bottom:6px;">Creador de tarjetas</span>
+          <h2 id="promptGenTitle" style="margin:0;">Generar nueva historia (.json)</h2>
+          <p class="sub" style="margin:4px 0 0;">Configura el tema y el número de personajes, copia el prompt y pégalo en tu IA favorita (ChatGPT, Gemini, Copilot…) para obtener una tarjeta lista para cargar.</p>
+        </div>
+        <button id="btnClosePromptGen" class="btn soft small" type="button" aria-label="Cerrar">✕</button>
+      </div>
+
+      <div class="row" style="margin-bottom:12px; gap:10px;">
+        <div class="grow">
+          <label class="lbl" for="pgTheme">Ambientación / Tema</label>
+          <select id="pgTheme" class="field">
+            <option value="Cena de gala o fiesta privada">Cena de gala o fiesta privada</option>
+            <option value="Tren nocturno o viaje en crucero">Tren nocturno o viaje en crucero</option>
+            <option value="Mansión costera o isla aislada durante un temporal">Mansión costera o isla aislada</option>
+            <option value="Museo, subasta de arte o teatro clásico">Museo, subasta de arte o teatro</option>
+            <option value="Festival de música o campamento de fin de semana">Festival o escapada de grupo</option>
+            <option value="Tema completamente libre y original">Tema libre y original</option>
+          </select>
+        </div>
+        <div style="min-width:150px;">
+          <label class="lbl" for="pgCharCount">Nº de personajes</label>
+          <input id="pgCharCount" type="number" min="4" max="40" value="25" class="field">
+        </div>
+        <div style="min-width:140px;">
+          <label class="lbl" for="pgDefaultPlayers">Jugadores por defecto</label>
+          <input id="pgDefaultPlayers" type="number" min="4" max="40" value="20" class="field">
+        </div>
+      </div>
+
+      <div style="margin-bottom:12px;">
+        <label class="lbl" for="pgCustomIdea">Idea o detalle opcional (ej. «que ocurra en una bodega de La Rioja»)</label>
+        <input id="pgCustomIdea" type="text" class="field" placeholder="Déjalo vacío para que la IA lo invente por completo…">
+      </div>
+
+      <label class="lbl" for="pgOutput">Prompt maestro listo para copiar</label>
+      <textarea id="pgOutput" rows="10" class="field" readonly style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:0.78rem; line-height:1.4; background:#F8F5EE;"></textarea>
+
+      <div class="row" style="margin-top:12px; justify-content:space-between; gap:8px;">
+        <button id="btnCopyPromptGen" class="btn primary" type="button">📋 Copiar prompt</button>
+        <div class="row" style="gap:6px;">
+          <a class="btn soft small" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">ChatGPT ↗</a>
+          <a class="btn soft small" href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer">Gemini ↗</a>
+          <a class="btn soft small" href="https://copilot.microsoft.com/" target="_blank" rel="noopener noreferrer">Copilot ↗</a>
+        </div>
+      </div>
+      <div id="pgStatus" class="status-msg"></div>
+    </section>
+  </div>
+
+</main>
+
+<script>
+(function(){
+'use strict';
+
+/* Estado 100% en memoria (estilo Game Boy: sin biblioteca persistente en localStorage) */
+let activeCard = null;
+let state = null;
+
+const $ = id => document.getElementById(id);
+
+function setStatus(id, msg, isErr) {
+  const el = $(id);
+  if (!el) return;
+  el.textContent = msg;
+  el.style.color = isErr ? 'var(--danger)' : 'var(--sage)';
+}
+
+async function copyTextToClipboard(text) {
+  const str = String(text || '');
+  if (!str) return false;
+  if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+    try {
+      await navigator.clipboard.writeText(str);
+      return true;
+    } catch (_) {}
+  }
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = str;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-9999px';
+    ta.style.left = '-9999px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    ta.setSelectionRange(0, str.length);
+    const ok = document.execCommand('copy');
+    ta.remove();
+    if (ok) return true;
+  } catch (_) {}
+  try {
+    window.prompt('Copia manualmente el texto:', str);
+  } catch (_) {}
+  return false;
+}
+
+function escapeHtml(str) {
+  const d = document.createElement('div');
+  d.textContent = str || '';
+  return d.innerHTML;
+}
+
+function cleanPhone(p) {
+  const prefix = (activeCard && activeCard.meta && activeCard.meta.defaultCountryPrefix) || '34';
+  let digits = String(p || '').replace(/\D+/g, '');
+  if (!digits) return '';
+  if (digits.length === 9 && /^[6789]/.test(digits)) digits = prefix + digits;
+  return digits;
+}
+
+function waUrl(phone, text) {
+  const cleaned = cleanPhone(phone);
+  const enc = encodeURIComponent(text);
+  return cleaned ? ('https://wa.me/' + cleaned + '?text=' + enc) : ('https://api.whatsapp.com/send?text=' + enc);
+}
+
+function getChar(charId) {
+  return activeCard.characters.find(c => c.id === charId) || activeCard.characters[0];
+}
+function getPlayer(pid) {
+  return state.players.find(p => p.id === pid);
+}
+function findPlayerByCodeInText(text) {
+  if (!text || !state) return null;
+  const upper = String(text).toUpperCase();
+  const matches = upper.match(/\bJ\d{2}\b/g);
+  if (!matches || !matches.length) return null;
+  for (let i = matches.length - 1; i >= 0; i--) {
+    const found = state.players.find(p => p.code.toUpperCase() === matches[i]);
+    if (found) return found;
+  }
+  return null;
+}
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+  }
+  return a;
+}
+
+const DEFAULT_DESVIO_WORDS = ['marea', 'bruma', 'velada', 'reflejo', 'compás', 'espejo', 'rumor', 'sombra', 'eco', 'brindis'];
+const DEFAULT_HUMO_WORDS = ['niebla', 'cava', 'centella', 'susurro', 'péndulo', 'terciopelo', 'chispa', 'viento', 'umbral', 'eco'];
+
+function pickUniqueTriggerWord(pool, excludeWord) {
+  const cleanPool = Array.isArray(pool) && pool.length
+    ? pool.map(w => String(w || '').trim().toLowerCase()).filter(Boolean)
+    : DEFAULT_DESVIO_WORDS;
+  const ex = String(excludeWord || '').trim().toLowerCase();
+  const filtered = cleanPool.filter(w => w !== ex);
+  const candidates = filtered.length ? filtered : cleanPool;
+  return candidates[Math.floor(Math.random() * candidates.length)];
+}
+
+function containsWholeWord(text, word) {
+  if (!text || !word) return false;
+  const w = String(word).trim();
+  if (!w) return false;
+  const escaped = w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const rx = new RegExp('(^|[^\\p{L}\\p{N}_])' + escaped + '($|[^\\p{L}\\p{N}_])', 'iu');
+  return rx.test(String(text));
+}
+
+function randDigits(len) {
+  len = len || 2;
+  return String(Math.floor(Math.pow(10, len - 1) + Math.random() * 9 * Math.pow(10, len - 1)));
+}
+
+/* Sustitución segura de placeholders {clave} en plantillas JSON puras */
+function fillTemplate(tpl, ctx) {
+  return String(tpl || '').replace(/\{([a-zA-Z0-9_]+)\}/g, (_, key) =>
+    Object.prototype.hasOwnProperty.call(ctx, key) ? String(ctx[key]) : ('{' + key + '}')
+  );
+}
+
+function createFreshState(card) {
+  const M = card.meta;
+  const count = Math.min(M.maxPlayers || 25, Math.max(M.minPlayers || 4, M.defaultPlayers || card.characters.length));
+  const players = [];
+  for (let i = 1; i <= count; i++) {
+    players.push({
+      id: 'p' + i,
+      code: 'J' + String(i).padStart(2, '0'),
+      name: '',
+      phone: '',
+      charId: null
+    });
+  }
+  return {
+    hostName: '',
+    introStory: card.introStory || '',
+    players,
+    started: false,
+    thiefPlayerId: null,
+    redHerringPlayerId: null,
+    hidingSpot: '',
+    desvioWord: '',
+    humoWord: '',
+    desvioCode: '',
+    humoCode: '',
+    desvioUsed: false,
+    humoUsed: false,
+    desvioHintText: '',
+    clues: [],
+    inbox: [],
+    votes: {},
+    revealed: false
+  };
+}
+
+function validateCard(obj) {
+  if (!obj || typeof obj !== 'object') return 'El archivo no contiene un objeto JSON válido.';
+  // Compatibilidad con el formato exportado desde El Zafiro v6–v12 si alguien lo carga
+  if (obj.config && obj.config.meta && Array.isArray(obj.config.characters)) {
+    obj = obj.config;
+  }
+  if (!obj.meta || !obj.meta.title) return 'Falta el bloque "meta.title" en la tarjeta.';
+  if (!Array.isArray(obj.characters) || obj.characters.length < 4) return 'La tarjeta debe incluir al menos 4 personajes en "characters".';
+  if (!obj.clueTemplates || !obj.clueTemplates.steps) return 'Faltan las plantillas de pistas en "clueTemplates.steps".';
+  if (!Array.isArray(obj.hidingSpots) || !obj.hidingSpots.length) return 'Falta la lista "hidingSpots" en la tarjeta.';
+  return null;
+}
+
+function normalizeCard(obj) {
+  if (obj.config && obj.config.meta && Array.isArray(obj.config.characters)) {
+    obj = obj.config;
+  }
+  const m = Object.assign({
+    eyebrow: 'Misterio · Tarjeta',
+    subtitle: '',
+    maxClues: Object.keys((obj.clueTemplates && obj.clueTemplates.steps) || {}).length || 10,
+    minPlayers: 4,
+    maxPlayers: obj.characters.length,
+    defaultPlayers: Math.min(20, obj.characters.length),
+    defaultCountryPrefix: '34',
+    culpritLabel: 'CULPABLE',
+    detectiveLabel: 'DETECTIVE',
+    itemName: 'el objeto desaparecido',
+    locationName: 'el lugar',
+    hostCharacter: 'el anfitrión',
+    desvioPrefix: 'DESV-',
+    humoPrefix: 'HUMO-',
+    voteOpenMessage: '🗳️ *SE CIERRA LA INVESTIGACIÓN · ¡HORA DE VOTAR!*\nIndicad a qué *personaje* acusáis.',
+    smokeNote: ''
+  }, obj.meta);
+  return {
+    format: obj.format || 'mymystery-card',
+    schemaVersion: obj.schemaVersion || '0.1',
+    meta: m,
+    introStory: obj.introStory || '',
+    hidingSpots: obj.hidingSpots.slice(),
+    desvioWords: Array.isArray(obj.desvioWords) && obj.desvioWords.length ? obj.desvioWords.slice() : DEFAULT_DESVIO_WORDS.slice(),
+    humoWords: Array.isArray(obj.humoWords) && obj.humoWords.length ? obj.humoWords.slice() : DEFAULT_HUMO_WORDS.slice(),
+    characters: obj.characters.slice(),
+    clueTemplates: obj.clueTemplates
+  };
+}
+
+function extractJsonObject(raw) {
+  let txt = String(raw || '').trim();
+  if (!txt) throw new Error('El texto está vacío.');
+  // Si viene envuelto en bloques ```json ... ```, extraer su contenido
+  const fenceMatch = txt.match(/```(?:json)?\s*([\s\S]*?)```/i);
+  if (fenceMatch && fenceMatch[1]) {
+    txt = fenceMatch[1].trim();
+  }
+  const firstBrace = txt.indexOf('{');
+  const lastBrace = txt.lastIndexOf('}');
+  if (firstBrace !== -1 && lastBrace !== -1 && lastBrace > firstBrace) {
+    txt = txt.slice(firstBrace, lastBrace + 1);
+  }
+  return JSON.parse(txt);
+}
+
+function loadCardFromString(raw, statusTargetId) {
+  try {
+    const parsed = extractJsonObject(raw);
+    const err = validateCard(parsed);
+    if (err) {
+      setStatus(statusTargetId, '✗ ' + err, true);
+      return false;
+    }
+    activeCard = normalizeCard(parsed);
+    state = createFreshState(activeCard);
+    $('consoleEmptyScreen').classList.add('hidden');
+    $('consoleActiveScreen').classList.remove('hidden');
+    initActiveMetaUI();
+    switchTab('tab-story');
+    setStatus('introStatus', '✓ Tarjeta «' + activeCard.meta.title + '» cargada correctamente.');
+    return true;
+  } catch (e) {
+    setStatus(statusTargetId, '✗ JSON no válido: ' + (e && e.message ? e.message : 'revisa el formato'), true);
+    return false;
+  }
+}
+
+function loadCardFromFile(file, statusTargetId) {
+  if (!file) return;
+  file.text().then(raw => {
+    loadCardFromString(raw, statusTargetId);
+  });
+}
+
+$('inputLoadCardEmpty').addEventListener('change', e => {
+  loadCardFromFile(e.target.files && e.target.files[0], 'emptyLoadStatus');
+  e.target.value = '';
+});
+$('inputLoadCardActive').addEventListener('change', e => {
+  loadCardFromFile(e.target.files && e.target.files[0], 'introStatus');
+  e.target.value = '';
+});
+
+function initActiveMetaUI() {
+  const M = activeCard.meta;
+  document.title = M.title + ' · MyMystery v0.6';
+  $('uiEyebrow').textContent = M.eyebrow;
+  $('uiTitle').textContent = M.title;
+  $('uiSubtitle').textContent = M.subtitle || (activeCard.characters.length + ' personajes · Hasta ' + M.maxClues + ' pistas');
+  $('tabBtnClues').textContent = '4. Pistas (' + M.maxClues + ')';
+  $('uiPlayersSub').textContent = 'Elige entre ' + M.minPlayers + ' y ' + M.maxPlayers + ' jugadores (' + activeCard.characters.length + ' personajes disponibles en esta tarjeta).';
+  $('uiCluesSub').textContent = 'Genera hasta ' + M.maxClues + ' pistas bajo demanda, de menor a mayor relevancia. Se adaptan al culpable secreto y al buzón.';
+  $('numPlayers').min = M.minPlayers;
+  $('numPlayers').max = M.maxPlayers;
+  $('btnOpenVoteWA').href = waUrl('', M.voteOpenMessage);
+  $('cardInfoDetails').innerHTML =
+    '<p style="margin:4px 0;"><strong>Título:</strong> ' + escapeHtml(M.title) + '</p>' +
+    '<p style="margin:4px 0;"><strong>Ambientación:</strong> ' + escapeHtml(M.eyebrow) + '</p>' +
+    '<p style="margin:4px 0;"><strong>Personajes incluidos:</strong> ' + activeCard.characters.length + '</p>' +
+    '<p style="margin:4px 0;"><strong>Pistas configuradas:</strong> ' + M.maxClues + '</p>' +
+    '<p style="margin:4px 0;"><strong>Escondites / finales posibles:</strong> ' + activeCard.hidingSpots.length + '</p>';
+}
+
+$('btnResetMatch').addEventListener('click', () => {
+  if (!activeCard) return;
+  if (!confirm('¿Reiniciar la partida actual de esta tarjeta? Se mantienen los nombres y teléfonos escritos.')) return;
+  const saved = state.players.map(p => ({ name: p.name, phone: p.phone }));
+  state = createFreshState(activeCard);
+  state.players.forEach((p, i) => {
+    if (saved[i]) { p.name = saved[i].name; p.phone = saved[i].phone; }
+  });
+  renderAll();
+  setStatus('setupStatus', '✓ Partida reiniciada manteniendo nombres y teléfonos.');
+});
+
+$('btnEjectCard').addEventListener('click', () => {
+  if (!confirm('¿Expulsar la tarjeta actual y volver a la pantalla inicial en blanco de MyMystery?')) return;
+  activeCard = null;
+  state = null;
+  document.title = 'MyMystery · v0.6';
+  $('consoleActiveScreen').classList.add('hidden');
+  $('consoleEmptyScreen').classList.remove('hidden');
+  setStatus('emptyLoadStatus', '');
+});
+
+/* ===== NAVEGACIÓN ===== */
+const tabsBarEl = $('tabsBar');
+const tabLeftBtn = $('tabScrollLeft');
+const tabRightBtn = $('tabScrollRight');
+
+function updateTabEdgeIndicators() {
+  if (!tabsBarEl || !tabLeftBtn || !tabRightBtn) return;
+  const maxScroll = Math.max(0, tabsBarEl.scrollWidth - tabsBarEl.clientWidth);
+  const cur = tabsBarEl.scrollLeft;
+  tabLeftBtn.classList.toggle('hidden', cur <= 4);
+  tabRightBtn.classList.toggle('hidden', maxScroll <= 4 || cur >= maxScroll - 4);
+}
+if (tabsBarEl) {
+  tabsBarEl.addEventListener('scroll', updateTabEdgeIndicators, { passive: true });
+  window.addEventListener('resize', updateTabEdgeIndicators);
+}
+if (tabLeftBtn && tabsBarEl) {
+  tabLeftBtn.addEventListener('click', () => tabsBarEl.scrollBy({ left: -180, behavior: 'smooth' }));
+}
+if (tabRightBtn && tabsBarEl) {
+  tabRightBtn.addEventListener('click', () => tabsBarEl.scrollBy({ left: 180, behavior: 'smooth' }));
+}
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+});
+
+function switchTab(tabId) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('hidden', p.id !== tabId));
+  renderAll();
+  setTimeout(updateTabEdgeIndicators, 60);
+}
+
+$('btnGoPlayersFromStory').addEventListener('click', () => switchTab('tab-setup'));
+
+/* ===== TAB 1: HISTORIA ===== */
+function syncIntroStoryUI() {
+  if (!activeCard || !state) return;
+  const ta = $('introStoryText');
+  const btnWa = $('btnSendIntroWA');
+  if (!ta || !btnWa) return;
+  if (document.activeElement !== ta) ta.value = state.introStory || activeCard.introStory || '';
+  btnWa.href = waUrl('', ta.value);
+}
+$('introStoryText').addEventListener('input', () => {
+  if (!state) return;
+  state.introStory = $('introStoryText').value;
+  $('btnSendIntroWA').href = waUrl('', state.introStory);
+});
+$('btnCopyIntro').addEventListener('click', async () => {
+  const ok = await copyTextToClipboard($('introStoryText').value);
+  setStatus('introStatus', ok ? '✓ Historia inicial copiada al portapapeles.' : 'No se pudo copiar automáticamente.', !ok);
+});
+
+/* ===== TAB 2: JUGADORES ===== */
+function renderPlayersSetup() {
+  if (!activeCard || !state) return;
+  $('numPlayers').value = state.players.length;
+  $('hostName').value = state.hostName || '';
+  const root = $('playersList');
+  root.replaceChildren();
+
+  state.players.forEach((p, idx) => {
+    const row = document.createElement('div');
+    row.className = 'player-item';
+
+    const code = document.createElement('div');
+    code.className = 'code-pill';
+    code.textContent = p.code;
+
+    const nameInp = document.createElement('input');
+    nameInp.className = 'field';
+    nameInp.placeholder = 'Nombre jugador ' + (idx + 1);
+    nameInp.value = p.name;
+    nameInp.addEventListener('input', () => { p.name = nameInp.value; });
+
+    const phoneWrap = document.createElement('div');
+    phoneWrap.className = 'phone-col';
+    const phoneInp = document.createElement('input');
+    phoneInp.className = 'field';
+    phoneInp.type = 'tel';
+    phoneInp.placeholder = 'Teléfono (ej. 600123123)';
+    phoneInp.value = p.phone;
+    phoneInp.addEventListener('input', () => { p.phone = phoneInp.value; });
+    phoneWrap.appendChild(phoneInp);
+
+    const tag = document.createElement('span');
+    tag.className = 'badge';
+    tag.textContent = p.charId ? 'Asignado' : 'Pendiente';
+
+    row.append(code, nameInp, phoneWrap, tag);
+    root.appendChild(row);
+  });
+}
+
+$('btnApplyCount').addEventListener('click', () => {
+  if (!activeCard || !state) return;
+  const M = activeCard.meta;
+  let n = parseInt($('numPlayers').value, 10);
+  if (isNaN(n) || n < M.minPlayers) n = M.minPlayers;
+  if (n > M.maxPlayers) n = M.maxPlayers;
+  $('numPlayers').value = n;
+
+  const current = state.players.slice(0, n);
+  for (let i = current.length + 1; i <= n; i++) {
+    current.push({ id: 'p' + i, code: 'J' + String(i).padStart(2, '0'), name: '', phone: '', charId: null });
+  }
+  state.players = current;
+  state.started = false;
+  renderPlayersSetup();
+  setStatus('setupStatus', 'Lista ajustada a ' + n + ' jugadores.');
+});
+
+$('hostName').addEventListener('input', () => { if (state) state.hostName = $('hostName').value; });
+
+$('btnDemoNames').addEventListener('click', () => {
+  if (!state) return;
+  const demos = ['Ana','Luis','Marta','Carlos','Elena','Jorge','Lucía','Diego','Sofía','Pablo','Irene','Hugo','Nuria','Álvaro','Clara','Raúl','Bea','Óscar','Valeria','Gabi','Miriam','Fer','Silvia','Dani','Patri'];
+  state.players.forEach((p, i) => {
+    if (!p.name.trim()) p.name = demos[i] || ('Invitado ' + (i + 1));
+  });
+  renderPlayersSetup();
+  setStatus('setupStatus', 'Nombres de prueba añadidos. Ya puedes sortear.');
+});
+
+$('btnStartGame').addEventListener('click', () => {
+  if (!activeCard || !state) return;
+  const M = activeCard.meta;
+  const n = state.players.length;
+  const missing = state.players.filter(p => !p.name.trim());
+  if (missing.length > 0) {
+    setStatus('setupStatus', 'Falta el nombre en ' + missing.length + ' jugador(es).', true);
+    return;
+  }
+  const pickedChars = shuffle(activeCard.characters).slice(0, n);
+  state.players.forEach((p, i) => {
+    p.charId = pickedChars[i].id;
+    p.code = 'J' + String(i + 1).padStart(2, '0');
+  });
+
+  const shuffledPlayers = shuffle(state.players);
+  state.thiefPlayerId = shuffledPlayers[0].id;
+  state.redHerringPlayerId = shuffledPlayers[1].id;
+  state.hidingSpot = activeCard.hidingSpots[Math.floor(Math.random() * activeCard.hidingSpots.length)];
+  const dWord = pickUniqueTriggerWord(activeCard.desvioWords, '');
+  const hWord = pickUniqueTriggerWord(activeCard.humoWords, dWord);
+  state.desvioWord = dWord;
+  state.humoWord = hWord;
+  state.desvioCode = dWord;
+  state.humoCode = hWord;
+  state.desvioUsed = false;
+  state.humoUsed = false;
+  state.desvioHintText = '';
+  state.clues = [];
+  state.inbox = [];
+  state.votes = {};
+  state.revealed = false;
+  state.started = true;
+
+  switchTab('tab-assign');
+  setStatus('assignStatus', '✓ Sorteo completado en secreto. El culpable NO se muestra en esta pantalla.');
+});
+
+/* ===== TAB 3: REPARTO WA ===== */
+function buildInitialMessage(player) {
+  const M = activeCard.meta;
+  const c = getChar(player.charId);
+  const isThief = state.started && player.id === state.thiefPlayerId;
+
+  const lines = [
+    '💎 *' + M.title.toUpperCase() + ' — ' + M.eyebrow + '*',
+    'Hola ' + player.name + ', este es tu personaje para el misterio:',
+    '',
+    '🎭 *Personaje:* ' + c.name,
+    '📌 *Perfil:* ' + c.role,
+    '📖 *Historia:* ' + c.hook,
+    '✨ *Característica:* ' + c.trait,
+    '🌀 *Manía:* ' + c.quirk,
+    '🤫 *Secreto personal (no es el robo):* ' + c.secret,
+    '🔑 *Tu código de jugador:* ' + player.code,
+    '',
+    '📲 *Cómo participar:* cuando mandes preguntas o sospechas al grupo del juego, añade tu código (' + player.code + ') al final.',
+    ''
+  ];
+
+  if (isThief) {
+    lines.push(
+      '──────────────',
+      '🤫 *INSTRUCCIÓN SECRETA (SOLO PARA TI)*',
+      'Tú eres el *' + M.culpritLabel + '* de ' + M.itemName + '.',
+      '• *Tu motivo:* ' + c.motive,
+      '• *Cómo lo hiciste:* ' + c.method,
+      '• *Dónde lo escondiste:* ' + state.hidingSpot + '.',
+      '',
+      '🛡️ *Tus 3 excusas preparadas:*',
+      '1. "' + (c.excuses[0] || '') + '"',
+      '2. "' + (c.excuses[1] || '') + '"',
+      '3. "' + (c.excuses[2] || '') + '"',
+      '',
+      '⚡ *2 Palabras clave ocultas (1 uso cada una):*',
+      'Usa estas palabras de forma natural en tus mensajes en el grupo (con tu código ' + player.code + ') para activar tu efecto en silencio sin que nadie note ningún código raro:',
+      '• Palabra de desvío: *«' + state.desvioWord + '»* → Desvía el foco de la siguiente pista hacia otro sospechoso.',
+      '• Palabra de cortina de humo: *«' + state.humoWord + '»* → Añade duda razonable en la siguiente pista.'
+    );
+  } else {
+    lines.push('🕵️ *Tu objetivo:* Eres *' + M.detectiveLabel + '*. Observa las pistas, debate en el grupo de WhatsApp y descubre al culpable.');
+  }
+  return lines.join('\n');
+}
+
+function renderAssign() {
+  if (!activeCard || !state) return;
+  const badge = $('assignBadge');
+  const root = $('assignList');
+  root.replaceChildren();
+
+  if (!state.started) {
+    badge.textContent = 'Sin sortear';
+    badge.className = 'badge';
+    root.innerHTML = '<p class="sub">Primero ve a <strong>2. Jugadores</strong> y pulsa <em>«Sortear personajes y culpable en secreto»</em>.</p>';
+    return;
+  }
+
+  badge.textContent = state.players.length + ' fichas listas (rol oculto)';
+  badge.className = 'badge sage';
+
+  state.players.forEach(p => {
+    const c = getChar(p.charId);
+    const row = document.createElement('div');
+    row.className = 'assign-row';
+
+    const info = document.createElement('div');
+    info.className = 'assign-info';
+    info.innerHTML =
+      '<div class="assign-name">' + p.code + ' · ' + escapeHtml(p.name) +
+      (p.phone ? ' <span class="badge">' + escapeHtml(p.phone) + '</span>' : '') +
+      '</div><div class="assign-char">🎭 ' + escapeHtml(c.name) + ' — ' + escapeHtml(c.role) + '</div>';
+
+    const actions = document.createElement('div');
+    actions.className = 'row';
+
+    const a = document.createElement('a');
+    a.className = 'btn wa small';
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    a.textContent = p.phone ? '📲 Abrir chat WA' : '📲 Enviar por WA';
+    a.href = waUrl(p.phone, buildInitialMessage(p));
+
+    const copyBtn = document.createElement('button');
+    copyBtn.type = 'button';
+    copyBtn.className = 'btn soft small';
+    copyBtn.textContent = '📋 Copiar';
+    copyBtn.addEventListener('click', async () => {
+      const ok = await copyTextToClipboard(buildInitialMessage(p));
+      setStatus('assignStatus', ok ? ('Mensaje de ' + p.name + ' copiado.') : ('No se pudo copiar automáticamente.'), !ok);
+    });
+
+    actions.append(a, copyBtn);
+    row.append(info, actions);
+    root.appendChild(row);
+  });
+}
+
+$('btnCopyMaster').addEventListener('click', async () => {
+  if (!state || !state.started) return;
+  const lines = state.players.map(p => p.code + ' | ' + p.name + ' | ' + getChar(p.charId).name + ' (' + getChar(p.charId).role + ')');
+  const ok = await copyTextToClipboard('LISTA JUGADOR ↔ PERSONAJE\n' + lines.join('\n'));
+  setStatus('assignStatus', ok ? 'Tabla Jugador ↔ Personaje copiada al portapapeles.' : 'No se pudo copiar automáticamente.', !ok);
+});
+
+$('btnGoClues').addEventListener('click', () => switchTab('tab-clues'));
+
+/* ===== TAB 4: PISTAS ===== */
+function generateClueText(num) {
+  const M = activeCard.meta;
+  const thiefP = getPlayer(state.thiefPlayerId);
+  const thiefC = getChar(thiefP.charId);
+  const herringP = getPlayer(state.redHerringPlayerId);
+  const herringC = getChar(herringP.charId);
+
+  const others = state.players.filter(p => p.id !== thiefP.id && p.id !== herringP.id);
+  const witness = others.length ? getChar(others[num % others.length].charId) : herringC;
+  const third = others.length > 1 ? getChar(others[(num + 1) % others.length].charId) : witness;
+
+  const latestNotes = state.inbox.slice(-2).map(n => n.cleanText).filter(Boolean);
+  const noteSnippet = latestNotes.length ? ('Sobre lo que se comenta en la mesa («' + latestNotes[latestNotes.length - 1].slice(0, 80) + '»), ') : '';
+
+  const ctx = {
+    num,
+    maxClues: M.maxClues,
+    locationName: M.locationName,
+    hostCharacter: M.hostCharacter,
+    itemName: M.itemName,
+    thiefName: thiefC.name,
+    thiefRole: thiefC.role,
+    thiefMotive: thiefC.motive,
+    thiefMethod: thiefC.method,
+    thiefClueTrait: thiefC.clueTrait,
+    thiefTrait: thiefC.trait,
+    thiefTraitLower: (thiefC.trait || '').toLowerCase(),
+    thiefQuirk: thiefC.quirk,
+    thiefQuirkLower: (thiefC.quirk || '').toLowerCase(),
+    thiefSecret: thiefC.secret,
+    herringName: herringC.name,
+    herringTraitLower: (herringC.trait || '').toLowerCase(),
+    herringQuirkLower: (herringC.quirk || '').toLowerCase(),
+    herringSecret: herringC.secret,
+    witnessName: witness.name,
+    witnessQuirkLower: (witness.quirk || '').toLowerCase(),
+    thirdName: third.name,
+    thirdQuirkLower: (third.quirk || '').toLowerCase(),
+    hidingSpot: state.hidingSpot,
+    hidingSpotShort: state.hidingSpot.split(' ').slice(0, 5).join(' '),
+    noteSnippet
+  };
+
+  if (state.desvioUsed && state.desvioHintText === '' && num >= 4 && num <= 8 && activeCard.clueTemplates.desvio) {
+    state.desvioHintText = 'applied';
+    return fillTemplate(activeCard.clueTemplates.desvio, ctx);
+  }
+
+  const rawStep = activeCard.clueTemplates.steps[String(num)] || activeCard.clueTemplates.steps[num];
+  let text = rawStep ? fillTemplate(rawStep, ctx) : ('🔍 Pista ' + num + ': revisad las coartadas de ' + thiefC.name + ' y ' + herringC.name + '.');
+  if (state.humoUsed && num >= 5 && num <= 9 && M.smokeNote) {
+    text += M.smokeNote;
+  }
+  return text;
+}
+
+$('btnNextClue').addEventListener('click', () => {
+  if (!activeCard || !state) return;
+  const M = activeCard.meta;
+  if (!state.started) {
+    setStatus('clueStatus', 'Primero sortea los personajes en la pestaña 2. Jugadores.', true);
+    return;
+  }
+  if (state.clues.length >= M.maxClues) {
+    setStatus('clueStatus', 'Ya se han generado las ' + M.maxClues + ' pistas máximas.', true);
+    return;
+  }
+  const num = state.clues.length + 1;
+  const text = generateClueText(num);
+  state.clues.push({ num, text, at: new Date().toLocaleTimeString('es-ES', { hour:'2-digit', minute:'2-digit' }) });
+  renderClues();
+  setStatus('clueStatus', 'Pista ' + num + '/' + M.maxClues + ' generada. Lista para enviar al grupo de WhatsApp.');
+});
+
+$('btnCopyAllClues').addEventListener('click', async () => {
+  if (!state || !state.clues.length) return;
+  const ok = await copyTextToClipboard(state.clues.map(c => c.text).join('\n\n'));
+  setStatus('clueStatus', ok ? 'Todas las pistas copiadas.' : 'No se pudieron copiar automáticamente.', !ok);
+});
+
+function renderClues() {
+  if (!activeCard || !state) return;
+  const M = activeCard.meta;
+  $('clueCountBadge').textContent = state.clues.length + ' / ' + M.maxClues;
+  $('btnNextClue').disabled = !state.started || state.clues.length >= M.maxClues;
+  const root = $('cluesList');
+  root.replaceChildren();
+
+  if (!state.clues.length) {
+    root.innerHTML = '<p class="sub">Aún no hay pistas generadas. Pulsa <strong>Generar siguiente pista</strong> cuando llegue el momento.</p>';
+    return;
+  }
+
+  state.clues.slice().reverse().forEach(c => {
+    const card = document.createElement('div');
+    card.className = 'clue-card';
+
+    const head = document.createElement('div');
+    head.className = 'clue-head';
+    head.innerHTML = '<span class="badge accent">Pista ' + c.num + ' de ' + M.maxClues + '</span><span class="badge">' + c.at + '</span>';
+
+    const body = document.createElement('p');
+    body.className = 'clue-text';
+    body.textContent = c.text;
+
+    const actions = document.createElement('div');
+    actions.className = 'row';
+    const wa = document.createElement('a');
+    wa.className = 'btn wa small';
+    wa.target = '_blank';
+    wa.rel = 'noopener noreferrer';
+    wa.href = waUrl('', c.text);
+    wa.textContent = '📲 Enviar al grupo WA';
+
+    const cp = document.createElement('button');
+    cp.type = 'button';
+    cp.className = 'btn soft small';
+    cp.textContent = '📋 Copiar';
+    cp.addEventListener('click', async () => {
+      const ok = await copyTextToClipboard(c.text);
+      setStatus('clueStatus', ok ? ('Pista ' + c.num + ' copiada.') : ('No se pudo copiar automáticamente.'), !ok);
+    });
+
+    actions.append(wa, cp);
+    card.append(head, body, actions);
+    root.appendChild(card);
+  });
+}
+
+/* ===== TAB 5: BUZÓN ===== */
+$('btnAddInbox').addEventListener('click', () => {
+  if (!activeCard || !state) return;
+  const raw = $('inboxText').value.trim();
+  if (!raw) return;
+
+  const senderPlayer = state.started ? findPlayerByCodeInText(raw) : null;
+  const senderChar = senderPlayer ? getChar(senderPlayer.charId) : null;
+
+  const isSenderCulprit = Boolean(state.started && senderPlayer && state.thiefPlayerId && senderPlayer.id === state.thiefPlayerId);
+  const cleanText = raw;
+
+  if (isSenderCulprit && state.desvioWord && !state.desvioUsed && containsWholeWord(raw, state.desvioWord)) {
+    state.desvioUsed = true;
+  }
+  if (isSenderCulprit && state.humoWord && !state.humoUsed && containsWholeWord(raw, state.humoWord)) {
+    state.humoUsed = true;
+  }
+
+  state.inbox.push({
+    cleanText: cleanText || raw,
+    playerCode: senderPlayer ? senderPlayer.code : '',
+    charName: senderChar ? senderChar.name : '',
+    at: new Date().toLocaleTimeString('es-ES', { hour:'2-digit', minute:'2-digit' })
+  });
+  $('inboxText').value = '';
+  renderInbox();
+  setStatus('inboxStatus', '✓ Mensaje registrado en el buzón para las siguientes pistas.');
+});
+
+function renderInbox() {
+  if (!state) return;
+  const root = $('inboxList');
+  root.replaceChildren();
+  if (!state.inbox.length) {
+    root.innerHTML = '<p class="sub">Todavía no hay preguntas ni sospechas registradas.</p>';
+    return;
+  }
+  state.inbox.slice().reverse().forEach(n => {
+    const item = document.createElement('div');
+    item.className = 'note-item';
+    const senderLabel = n.charName
+      ? ('🎭 ' + escapeHtml(n.charName) + (n.playerCode ? ' (' + escapeHtml(n.playerCode) + ')' : ''))
+      : '👤 Invitado / Sin código';
+    item.innerHTML =
+      '<div class="note-meta"><span>' + senderLabel + '</span><span>' + escapeHtml(n.at) + '</span></div>' +
+      '<div>' + escapeHtml(n.cleanText) + '</div>';
+    root.appendChild(item);
+  });
+}
+
+/* ===== TAB 6: VOTACIÓN ===== */
+$('btnCopyOpenVote').addEventListener('click', async () => {
+  if (!activeCard) return;
+  const ok = await copyTextToClipboard(activeCard.meta.voteOpenMessage);
+  setStatus('voteStatus', ok ? '✓ Aviso de votación copiado.' : 'No se pudo copiar automáticamente.', !ok);
+});
+
+function renderVote() {
+  if (!activeCard || !state) return;
+  const root = $('voteList');
+  root.replaceChildren();
+
+  if (!state.started) {
+    root.innerHTML = '<p class="sub">Sortea primero la partida para abrir la votación.</p>';
+    return;
+  }
+
+  state.players.forEach(p => {
+    const row = document.createElement('div');
+    row.className = 'vote-row';
+
+    const label = document.createElement('div');
+    label.innerHTML = '<strong>' + p.code + ' · ' + escapeHtml(p.name) + '</strong>';
+
+    const sel = document.createElement('select');
+    sel.className = 'field';
+    const def = document.createElement('option');
+    def.value = '';
+    def.textContent = '— Selecciona a quién vota —';
+    sel.appendChild(def);
+
+    state.players.forEach(target => {
+      const c = getChar(target.charId);
+      const opt = document.createElement('option');
+      opt.value = target.id;
+      opt.textContent = c.name + ' (' + target.name + ')';
+      if (state.votes[p.id] === target.id) opt.selected = true;
+      sel.appendChild(opt);
+    });
+
+    sel.addEventListener('change', () => { state.votes[p.id] = sel.value; });
+    row.append(label, sel);
+    root.appendChild(row);
+  });
+
+  if (state.revealed) renderReveal();
+}
+
+function getVoteTallies() {
+  const counts = {};
+  Object.values(state.votes).forEach(targetId => {
+    if (!targetId) return;
+    counts[targetId] = (counts[targetId] || 0) + 1;
+  });
+  return Object.entries(counts)
+    .map(entry => ({
+      pid: entry[0],
+      total: entry[1],
+      player: getPlayer(entry[0]),
+      char: getChar(getPlayer(entry[0]).charId)
+    }))
+    .sort((a, b) => b.total - a.total);
+}
+
+$('btnCountVotes').addEventListener('click', () => {
+  if (!state || !state.started) return;
+  const tallies = getVoteTallies();
+  const root = $('voteSummary');
+  if (!tallies.length) {
+    root.innerHTML = '<p class="sub">Todavía no has anotado ningún voto.</p>';
+    return;
+  }
+  root.innerHTML = '<h3>Recuento actual</h3>' + tallies.map(t =>
+    '<div class="assign-row"><div><strong>' + escapeHtml(t.char.name) + '</strong> (' + escapeHtml(t.player.name) + ')</div><span class="badge accent">' + t.total + ' voto(s)</span></div>'
+  ).join('');
+});
+
+$('btnReveal').addEventListener('click', () => {
+  if (!state || !state.started) return;
+  if (!confirm('¿Seguro que quieres revelar ya al culpable y el resultado final?')) return;
+  state.revealed = true;
+  renderReveal();
+});
+
+function buildRevealWhatsAppMessage(caught, thiefP, thiefC, rightVoters) {
+  const M = activeCard.meta;
+  return [
+    '🎭 *RESOLUCIÓN FINAL — ' + M.title.toUpperCase() + '*',
+    caught ? '🎉 *¡Misterio resuelto! Habéis pillado al culpable.*' : '😈 *¡El culpable se ha salido con la suya!*',
+    '',
+    '🕵️ *Culpable:* ' + thiefC.name + ' (' + thiefP.name + ' · ' + thiefP.code + ')',
+    '💸 *Motivo:* ' + thiefC.motive,
+    '🛠️ *Cómo lo hizo:* ' + thiefC.method,
+    '📍 *Dónde lo escondió:* ' + state.hidingSpot,
+    '',
+    '⚡ *Contraataques usados:* ' +
+      (state.desvioUsed ? 'Desviar el foco ✓' : 'Desviar el foco (no usado)') + ' · ' +
+      (state.humoUsed ? 'Cortina de humo ✓' : 'Cortina de humo (no usado)'),
+    '',
+    '🏆 *Acertaron el voto (' + rightVoters.length + '):* ' +
+      (rightVoters.length ? rightVoters.join(', ') : 'Nadie votó al culpable.')
+  ].join('\n');
+}
+
+function renderReveal() {
+  const M = activeCard.meta;
+  const thiefP = getPlayer(state.thiefPlayerId);
+  const thiefC = getChar(thiefP.charId);
+  const tallies = getVoteTallies();
+  const top = tallies[0];
+  const caught = top && top.pid === thiefP.id;
+
+  const rightVoters = state.players
+    .filter(p => state.votes[p.id] === thiefP.id)
+    .map(p => p.name + ' (' + getChar(p.charId).name + ')');
+
+  const revealText = buildRevealWhatsAppMessage(caught, thiefP, thiefC, rightVoters);
+
+  const box = $('revealContainer');
+  box.innerHTML =
+    '<div class="reveal-box">' +
+      '<h2>' + (caught ? '🎉 ¡Misterio resuelto! Habéis pillado al culpable' : '😈 ¡El culpable se sale con la suya!') + '</h2>' +
+      '<p><strong>Culpable:</strong> ' + escapeHtml(thiefC.name) + ' — interpretado por <strong>' + escapeHtml(thiefP.name) + '</strong> (' + thiefP.code + ')</p>' +
+      '<p><strong>Motivo:</strong> ' + escapeHtml(thiefC.motive) + '</p>' +
+      '<p><strong>Cómo lo hizo:</strong> ' + escapeHtml(thiefC.method) + '</p>' +
+      '<p><strong>Dónde escondió ' + escapeHtml(M.itemName) + ':</strong> ' + escapeHtml(state.hidingSpot) + '</p>' +
+      '<div class="reveal-highlight"><strong>Contraataques usados durante la partida:</strong> ' +
+        (state.desvioUsed ? 'Desviar el foco ✓' : 'Desviar el foco (no usado)') + ' · ' +
+        (state.humoUsed ? 'Cortina de humo ✓' : 'Cortina de humo (no usado)') +
+      '</div>' +
+      '<div class="reveal-highlight"><strong>Acertaron el voto (' + rightVoters.length + '):</strong> ' +
+        (rightVoters.length ? rightVoters.join(', ') : 'Nadie votó al culpable.') +
+      '</div>' +
+      '<div class="row" style="margin-top:14px">' +
+        '<a class="btn wa small" target="_blank" rel="noopener noreferrer" href="' + waUrl('', revealText) + '">📲 Enviar resolución al grupo WA</a>' +
+        '<button id="btnCopyReveal" type="button" class="btn soft small">📋 Copiar resolución</button>' +
+      '</div>' +
+    '</div>';
+
+  const copyRev = $('btnCopyReveal');
+  if (copyRev) {
+    copyRev.addEventListener('click', async () => {
+      const ok = await copyTextToClipboard(revealText);
+      setStatus('voteStatus', ok ? '✓ Resolución final copiada.' : 'No se pudo copiar automáticamente.', !ok);
+    });
+  }
+}
+
+/* ===== TAB 7: EXPORTAR COPIA DE LA TARJETA ACTUAL ===== */
+$('btnExportCardCopy').addEventListener('click', async () => {
+  if (!activeCard) return;
+  const payload = Object.assign({}, activeCard, {
+    introStory: (state && state.introStory) ? state.introStory : activeCard.introStory
+  });
+  const slug = String(activeCard.meta.title || 'tarjeta').toLowerCase()
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'tarjeta';
+  const filename = slug + '.json';
+  const content = JSON.stringify(payload, null, 2);
+
+  if (window.showSaveFilePicker) {
+    try {
+      const handle = await window.showSaveFilePicker({
+        suggestedName: filename,
+        types: [{ description: 'Tarjeta MyMystery JSON', accept: { 'application/json': ['.json'] } }]
+      });
+      const writable = await handle.createWritable();
+      await writable.write(content);
+      await writable.close();
+      setStatus('cardStatus', '✓ Tarjeta exportada: ' + filename);
+      return;
+    } catch (err) {
+      if (err && err.name === 'AbortError') return;
+    }
+  }
+  try {
+    const blob = new Blob([content], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+    setStatus('cardStatus', '✓ Tarjeta exportada: ' + filename);
+  } catch (e) {
+    setStatus('cardStatus', 'No se pudo exportar la tarjeta.', true);
+  }
+});
+
+
+/* ===== GENERADOR DE PROMPT PARA NUEVAS HISTORIAS ===== */
+function buildMasterStoryPrompt() {
+  const theme = ($('pgTheme') && $('pgTheme').value) || 'Cena de gala o fiesta privada';
+  let charCount = parseInt(($('pgCharCount') && $('pgCharCount').value) || '25', 10);
+  if (isNaN(charCount) || charCount < 4) charCount = 4;
+  if (charCount > 40) charCount = 40;
+
+  let defPlayers = parseInt(($('pgDefaultPlayers') && $('pgDefaultPlayers').value) || '20', 10);
+  if (isNaN(defPlayers) || defPlayers < 4) defPlayers = 4;
+  if (defPlayers > charCount) defPlayers = charCount;
+
+  const customIdea = ($('pgCustomIdea') && $('pgCustomIdea').value.trim()) || '';
+  const ideaLine = customIdea ? ('- Idea o detalle adicional solicitado: ' + customIdea) : '';
+
+  return [
+    'Eres un diseñador experto en juegos de misterio en grupo por WhatsApp.',
+    'Genera UNA nueva tarjeta de juego completa y 100 % compatible con la app MyMystery v0.6.',
+    '',
+    'ENTREGA COMO ARCHIVO DESCARGABLE (.JSON):',
+    '- Proporciona el resultado SIEMPRE como un archivo .json descargable (por ejemplo, <identificador-en-kebab-case>.json), evitando imprimir todo el JSON largo como texto suelto en pantalla.',
+    '- Si el entorno o chat permite crear o adjuntar archivos, genera directamente el archivo .json descargable; si no, ofrece un bloque o enlace de descarga directa del archivo .json sin pegarlo entero en el chat.',
+    '',
+    'PARÁMETROS DE LA HISTORIA:',
+    '- Ambientación / tema: ' + theme,
+    ideaLine,
+    '- Número exacto de personajes en "characters": ' + charCount + ' (con "id" correlativo del 1 al ' + charCount + ').',
+    '- "minPlayers": 4, "maxPlayers": ' + charCount + ', "defaultPlayers": ' + defPlayers + '.',
+    '- Idioma: español natural, entretenido y con emojis moderados en historia y pistas.',
+    '',
+    'REGLAS ESTRICTAS DEL CONTENIDO JSON:',
+    '1. El archivo .json debe contener ÚNICAMENTE un objeto JSON válido.',
+    '2. Escapa correctamente todas las comillas dobles internas (\") para que el JSON sea 100 % válido en JSON.parse.',
+    '3. Cada personaje debe tener: id, name, role, hook, motive, method, clueTrait, excuses (array de exactamente 3 frases), trait (característica visible), quirk (manía observable) y secret (un secreto personal que NO sea el robo/crimen principal).',
+    '4. Incluye exactamente 5 escondites posibles en "hidingSpots", y arrays de 8 palabras temáticas variadas sin espacios en "desvioWords" y "humoWords" para que el culpable pueda usarlas con naturalidad.',
+    '5. En "clueTemplates.steps" incluye las claves "1" a "10" y también "clueTemplates.desvio".',
+    '6. En "introStory", incluye SIEMPRE al final un último párrafo breve y claro explicando cómo jugar y cómo enviar preguntas o sospechas por WhatsApp añadiendo el código del jugador (`J01`, `J02`…) al final del mensaje para poder participar.',
+    '7. Usa ÚNICAMENTE estos placeholders (no inventes otros): {num}, {maxClues}, {locationName}, {hostCharacter}, {itemName}, {thiefName}, {thiefRole}, {thiefMotive}, {thiefMethod}, {thiefClueTrait}, {thiefTrait}, {thiefTraitLower}, {thiefQuirk}, {thiefQuirkLower}, {thiefSecret}, {herringName}, {herringTraitLower}, {herringQuirkLower}, {herringSecret}, {witnessName}, {witnessQuirkLower}, {thirdName}, {thirdQuirkLower}, {hidingSpot}, {hidingSpotShort}, {noteSnippet}.',
+    '',
+    'ESTRUCTURA JSON EXACTA:',
+    '{',
+    '  "format": "mymystery-card",',
+    '  "schemaVersion": "0.6",',
+    '  "meta": {',
+    '    "id": "identificador-unico-en-kebab-case",',
+    '    "eyebrow": "Subtítulo corto · Misterio",',
+    '    "title": "Título atractivo de la historia",',
+    '    "subtitle": "Resumen breve en una línea",',
+    '    "badge": "🕵️",',
+    '    "maxClues": 10,',
+    '    "minPlayers": 4,',
+    '    "maxPlayers": ' + charCount + ',',
+    '    "defaultPlayers": ' + defPlayers + ',',
+    '    "defaultCountryPrefix": "34",',
+    '    "culpritLabel": "CULPABLE",',
+    '    "detectiveLabel": "DETECTIVE",',
+    '    "itemName": "el objeto o reliquia clave",',
+    '    "locationName": "el lugar del misterio",',
+    '    "hostCharacter": "el anfitrión",',
+    '    "desvioPrefix": "DESV-",',
+    '    "humoPrefix": "HUMO-",',
+    '    "voteOpenMessage": "Mensaje para abrir la votación por WhatsApp",',
+    '    "smokeNote": "\\n_(🌫️ Nota breve de cortina de humo para generar duda razonable.)_"',
+    '  },',
+    '  "introStory": "Historia inicial en varios párrafos con emojis y formato *negrita* de WhatsApp.\\n\\n💬 *Cómo jugar:* durante la partida irán llegando pistas al grupo. Para preguntar, sospechar o defender vuestra coartada, escribid en el grupo añadiendo vuestro código (`J01`, `J02`…) al final del mensaje.",',
+    '  "hidingSpots": ["lugar 1", "lugar 2", "lugar 3", "lugar 4", "lugar 5"],',
+    '  "desvioWords": ["palabra1", "palabra2", "palabra3", "palabra4", "palabra5", "palabra6", "palabra7", "palabra8"],',
+    '  "humoWords": ["palabra1", "palabra2", "palabra3", "palabra4", "palabra5", "palabra6", "palabra7", "palabra8"],',
+    '  "characters": [',
+    '    {',
+    '      "id": 1,',
+    '      "name": "Nombre y apellido",',
+    '      "role": "Oficio o perfil",',
+    '      "hook": "Conexión breve con el caso",',
+    '      "motive": "Motivo concreto si resulta ser el culpable",',
+    '      "method": "Cómo cometió el robo/hecho (en minúscula tras el sujeto)",',
+    '      "clueTrait": "rastro físico o indicio concreto",',
+    '      "excuses": ["Excusa 1", "Excusa 2", "Excusa 3"],',
+    '      "trait": "Característica visible",',
+    '      "quirk": "Manía observable",',
+    '      "secret": "Secreto personal independiente del robo"',
+    '    }',
+    '  ],',
+    '  "clueTemplates": {',
+    '    "desvio": "🌀🔍 *PISTA {num}/{maxClues} — ...*",',
+    '    "steps": {',
+    '      "1": "...", "2": "...", "3": "...", "4": "...", "5": "...",',
+    '      "6": "...", "7": "...", "8": "...", "9": "...", "10": "..."',
+    '    }',
+    '  }',
+    '}'
+  ].filter(Boolean).join('\n');
+}
+
+function refreshPromptGenOutput() {
+  const out = $('pgOutput');
+  if (out) out.value = buildMasterStoryPrompt();
+}
+
+const pgModal = $('promptGenModal');
+if ($('btnOpenPromptGen') && pgModal) {
+  $('btnOpenPromptGen').addEventListener('click', () => {
+    refreshPromptGenOutput();
+    pgModal.classList.remove('hidden');
+    setStatus('pgStatus', '');
+  });
+}
+if ($('btnClosePromptGen') && pgModal) {
+  $('btnClosePromptGen').addEventListener('click', () => pgModal.classList.add('hidden'));
+}
+if (pgModal) {
+  pgModal.addEventListener('click', e => {
+    if (e.target === pgModal) pgModal.classList.add('hidden');
+  });
+}
+['pgTheme', 'pgCharCount', 'pgDefaultPlayers', 'pgCustomIdea'].forEach(id => {
+  const el = $(id);
+  if (el) el.addEventListener('input', refreshPromptGenOutput);
+  if (el) el.addEventListener('change', refreshPromptGenOutput);
+});
+if ($('btnCopyPromptGen')) {
+  $('btnCopyPromptGen').addEventListener('click', async () => {
+    refreshPromptGenOutput();
+    const ok = await copyTextToClipboard($('pgOutput').value);
+    setStatus('pgStatus', ok ? '✓ Prompt copiado. Pégalo en ChatGPT, Gemini o Copilot y guarda la respuesta como .json.' : 'No se pudo copiar automáticamente.', !ok);
+  });
+}
+
+
+/* ===== PEGAR JSON DESDE PORTAPAPELES Y GUARDAR TARJETA ===== */
+if ($('btnTogglePasteJson') && $('pasteJsonPanel')) {
+  $('btnTogglePasteJson').addEventListener('click', () => {
+    $('pasteJsonPanel').classList.toggle('hidden');
+    setStatus('emptyLoadStatus', '');
+  });
+}
+
+if ($('btnPasteFromClipboardAuto') && $('pasteJsonTextarea')) {
+  $('btnPasteFromClipboardAuto').addEventListener('click', async () => {
+    if (navigator.clipboard && typeof navigator.clipboard.readText === 'function') {
+      try {
+        const clip = await navigator.clipboard.readText();
+        if (clip && clip.trim()) {
+          $('pasteJsonTextarea').value = clip.trim();
+          setStatus('emptyLoadStatus', '✓ Texto pegado desde el portapapeles. Pulsa «Cargar tarjeta pegada».');
+          return;
+        }
+      } catch (_) {}
+    }
+    $('pasteJsonTextarea').focus();
+    setStatus('emptyLoadStatus', 'Pega el JSON manualmente (mantén pulsado y elige Pegar) y pulsa «Cargar tarjeta pegada».');
+  });
+}
+
+if ($('btnLoadPastedJson') && $('pasteJsonTextarea')) {
+  $('btnLoadPastedJson').addEventListener('click', () => {
+    loadCardFromString($('pasteJsonTextarea').value, 'emptyLoadStatus');
+  });
+}
+
+if ($('btnQuickPasteActive')) {
+  $('btnQuickPasteActive').addEventListener('click', async () => {
+    let text = '';
+    if (navigator.clipboard && typeof navigator.clipboard.readText === 'function') {
+      try { text = await navigator.clipboard.readText(); } catch (_) {}
+    }
+    if (!text || !text.trim()) {
+      text = window.prompt('Pega aquí el JSON de la nueva tarjeta:') || '';
+    }
+    if (text && text.trim()) {
+      loadCardFromString(text, 'introStatus');
+    }
+  });
+}
+
+if ($('btnCopyCardJson')) {
+  $('btnCopyCardJson').addEventListener('click', async () => {
+    if (!activeCard) return;
+    const payload = Object.assign({}, activeCard, {
+      introStory: (state && state.introStory) ? state.introStory : activeCard.introStory
+    });
+    const ok = await copyTextToClipboard(JSON.stringify(payload, null, 2));
+    setStatus('cardStatus', ok ? '✓ JSON de la tarjeta copiado al portapapeles.' : 'No se pudo copiar automáticamente.', !ok);
+  });
+}
+
+if ($('btnOpenPromptFromCard') && $('promptGenModal')) {
+  $('btnOpenPromptFromCard').addEventListener('click', () => {
+    refreshPromptGenOutput();
+    $('promptGenModal').classList.remove('hidden');
+    setStatus('pgStatus', '');
+  });
+}
+
+function renderAll() {
+  if (!activeCard || !state) return;
+  syncIntroStoryUI();
+  renderPlayersSetup();
+  renderAssign();
+  renderClues();
+  renderInbox();
+  renderVote();
+}
+})();
+</script>
+</body>
+</html>
