@@ -4,8 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FAF7F2">
-<link rel="manifest" href="./manifest.json">
-<title>MyMystery · v0.7</title>
+<title>MyMystery · v0.8</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -455,7 +454,7 @@ label.lbl {
 
   <!-- PANTALLA INICIAL EN BLANCO (ESTILO GAME BOY) -->
   <section id="consoleEmptyScreen" class="console-empty">
-    <span class="console-badge">🎮 Consola de misterios · v0.7</span>
+    <span class="console-badge">🎮 Consola de misterios · v0.8</span>
     <h1>MyMystery</h1>
     <p>Carga una tarjeta de juego (<code>.json</code>) desde tu dispositivo y empieza la partida al instante. Sin datos acumulados.</p>
 
@@ -484,14 +483,14 @@ label.lbl {
       <div id="emptyLoadStatus" class="status-msg" style="margin-top:12px;"></div>
     </div>
 
-    <div class="version-foot">MyMystery · v0.7 · Autoguardado anti-recargas</div>
+    <div class="version-foot">MyMystery · v0.8 · Autoguardado anti-recargas</div>
   </section>
 
   <!-- INTERFAZ ACTIVA CUANDO HAY UNA TARJETA CARGADA -->
   <div id="consoleActiveScreen" class="hidden">
     <header class="hero">
       <div class="hero-top">
-        <span class="brand-pill">🎮 MyMystery · v0.7</span>
+        <span class="brand-pill">🎮 MyMystery · v0.8</span>
         <div class="row" style="gap:6px;">
           <label class="btn soft small" style="cursor:pointer;">
             <span>📂 Cambiar tarjeta</span>
@@ -1047,7 +1046,7 @@ $('inputLoadCardActive').addEventListener('change', e => {
 
 function initActiveMetaUI() {
   const M = activeCard.meta;
-  document.title = M.title + ' · MyMystery v0.7';
+  document.title = M.title + ' · MyMystery v0.8';
   $('uiEyebrow').textContent = M.eyebrow;
   $('uiTitle').textContent = M.title;
   $('uiSubtitle').textContent = M.subtitle || (activeCard.characters.length + ' personajes · Hasta ' + M.maxClues + ' pistas');
@@ -1083,7 +1082,7 @@ $('btnEjectCard').addEventListener('click', () => {
   activeCard = null;
   state = null;
   clearSession();
-  document.title = 'MyMystery · v0.7';
+  document.title = 'MyMystery · v0.8';
   $('consoleActiveScreen').classList.add('hidden');
   $('consoleEmptyScreen').classList.remove('hidden');
   setStatus('emptyLoadStatus', '');
@@ -1757,7 +1756,7 @@ function buildMasterStoryPrompt() {
 
   return [
     'Eres un diseñador experto en juegos de misterio en grupo por WhatsApp.',
-    'Genera UNA nueva tarjeta de juego completa y 100 % compatible con la app MyMystery v0.7.',
+    'Genera UNA nueva tarjeta de juego completa y 100 % compatible con la app MyMystery v0.8.',
     '',
     'ENTREGA COMO ARCHIVO DESCARGABLE (.JSON):',
     '- Proporciona el resultado SIEMPRE como un archivo .json descargable (por ejemplo, <identificador-en-kebab-case>.json), evitando imprimir todo el JSON largo como texto suelto en pantalla.',
@@ -1782,7 +1781,7 @@ function buildMasterStoryPrompt() {
     'ESTRUCTURA JSON EXACTA:',
     '{',
     '  "format": "mymystery-card",',
-    '  "schemaVersion": "0.7",',
+    '  "schemaVersion": "0.8",',
     '  "meta": {',
     '    "id": "identificador-unico-en-kebab-case",',
     '    "eyebrow": "Subtítulo corto · Misterio",',
@@ -1879,18 +1878,31 @@ if ($('btnTogglePasteJson') && $('pasteJsonPanel')) {
 
 if ($('btnPasteFromClipboardAuto') && $('pasteJsonTextarea')) {
   $('btnPasteFromClipboardAuto').addEventListener('click', async () => {
+    const ta = $('pasteJsonTextarea');
+    ta.focus();
+
     if (navigator.clipboard && typeof navigator.clipboard.readText === 'function') {
       try {
         const clip = await navigator.clipboard.readText();
         if (clip && clip.trim()) {
-          $('pasteJsonTextarea').value = clip.trim();
+          ta.value = clip.trim();
           setStatus('emptyLoadStatus', '✓ Texto pegado desde el portapapeles. Pulsa «Cargar tarjeta pegada».');
           return;
         }
       } catch (_) {}
     }
-    $('pasteJsonTextarea').focus();
-    setStatus('emptyLoadStatus', 'Pega el JSON manualmente (mantén pulsado y elige Pegar) y pulsa «Cargar tarjeta pegada».');
+
+    try {
+      ta.select();
+      const didPaste = document.execCommand && document.execCommand('paste');
+      if (didPaste && ta.value && ta.value.trim()) {
+        ta.value = ta.value.trim();
+        setStatus('emptyLoadStatus', '✓ Texto pegado desde el portapapeles. Pulsa «Cargar tarjeta pegada».');
+        return;
+      }
+    } catch (_) {}
+
+    setStatus('emptyLoadStatus', 'Tu navegador bloquea la lectura automática en archivos locales o tras copiar. Toca dentro del cuadro, elige «Pegar» y pulsa «Cargar tarjeta pegada».');
   });
 }
 
@@ -1952,15 +1964,6 @@ if (loadSession()) {
   renderAll();
   setTimeout(updateTabEdgeIndicators, 60);
   setStatus('introStatus', '✓ Partida restaurada tras la recarga («' + activeCard.meta.title + '»).');
-}
-
-
-if ('serviceWorker' in navigator && window.isSecureContext !== false) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })
-      .then(reg => { try { reg.update(); } catch (_) {} })
-      .catch(() => {});
-  });
 }
 
 })();
