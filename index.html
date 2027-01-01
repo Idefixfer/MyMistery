@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FAF7F2">
 <link rel="manifest" href="./manifest.json">
-<title>MyMystery · v0.13</title>
+<title>MyMystery · v0.15</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -504,7 +504,7 @@ label.lbl {
 
   <!-- PANTALLA INTEGRADORA PRINCIPAL: MYMYSTERY (LANZADOR DE JUEGOS) -->
   <section id="mymysteryHubScreen" class="console-empty" style="padding-top:34px;">
-    <span class="console-badge">🎮 MyMystery · Integrador v0.13</span>
+    <span class="console-badge">🎮 MyMystery · Integrador v0.15</span>
     <h1>MyMystery</h1>
     <p>Elige un juego para abrir su espacio independiente con sus propias pantallas, tarjetas/packs, reglas y autoguardado anti-recargas.</p>
 
@@ -540,7 +540,7 @@ label.lbl {
       </article>
     </div>
 
-    <div class="version-foot">MyMystery · Integrador v0.13 · Sesiones independientes por juego</div>
+    <div class="version-foot">MyMystery · Integrador v0.15 · Sesiones independientes por juego</div>
     <button id="hubHelpFab" class="mbs-help-fab" type="button" title="Ayuda de MyMystery" aria-label="Ayuda de MyMystery">?</button>
   </section>
 
@@ -689,7 +689,7 @@ label.lbl {
         <div id="assignList"></div>
 
         <div class="row" style="margin-top:16px; justify-content:space-between">
-          <button id="btnCopyMaster" class="btn soft small" type="button">📋 Copiar lista Jugador ↔ Personaje</button>
+          <button id="btnCopyMaster" class="btn wa small" type="button">📲 Enviar Personajes por WA</button>
           <button id="btnGoClues" class="btn primary" type="button">Ir a las pistas →</button>
         </div>
         <div id="assignStatus" class="status-msg"></div>
@@ -1846,11 +1846,44 @@ function renderAssign() {
   });
 }
 
-$('btnCopyMaster').addEventListener('click', async () => {
-  if (!state || !state.started) return;
-  const lines = state.players.map(p => p.code + ' | ' + p.name + ' | ' + getChar(p.charId).name + ' (' + getChar(p.charId).role + ')');
-  const ok = await copyTextToClipboard('LISTA JUGADOR ↔ PERSONAJE\n' + lines.join('\n'));
-  setStatus('assignStatus', ok ? 'Tabla Jugador ↔ Personaje copiada al portapapeles.' : 'No se pudo copiar automáticamente.', !ok);
+function buildGroupCharactersSummaryText() {
+  const M = (activeCard && activeCard.meta) ? activeCard.meta : {};
+  const title = (M.title || 'MISTERIO').toUpperCase();
+  const eyebrow = M.eyebrow || '';
+  const headerLines = [
+    '🎭 *PERSONAJES EN JUEGO — ' + title + '*',
+    eyebrow ? ('_' + eyebrow + '_') : '',
+    'Aquí tenéis quién está en la mesa y qué rasgos conviene tener en cuenta:'
+  ].filter(Boolean);
+
+  const cardsText = state.players.map((p, idx) => {
+    const c = getChar(p.charId);
+    const pName = (p.name && p.name.trim()) ? p.name.trim() : ('Jugador ' + (idx + 1));
+    const lines = [
+      '• *' + c.name + '* — _' + pName + '_',
+      '  📌 *Perfil:* ' + (c.role || '—')
+    ];
+    if (c.trait) lines.push('  ✨ *Característica:* ' + c.trait);
+    if (c.quirk) lines.push('  🌀 *Manía:* ' + c.quirk);
+    if (c.hook) lines.push('  📖 *En la historia:* ' + c.hook);
+    return lines.join('\n');
+  });
+
+  return headerLines.join('\n') + '\n\n' + cardsText.join('\n\n');
+}
+
+$('btnCopyMaster').addEventListener('click', () => {
+  if (!state || !state.started) {
+    setStatus('assignStatus', 'Primero sortea los personajes en la pestaña 2. Jugadores.', true);
+    return;
+  }
+  const summary = buildGroupCharactersSummaryText();
+  const url = waUrl('', summary);
+  const win = window.open(url, '_blank', 'noopener,noreferrer');
+  if (!win) {
+    window.location.href = url;
+  }
+  setStatus('assignStatus', '📲 Abriendo WhatsApp con el resumen de personajes para el grupo.');
 });
 
 $('btnGoClues').addEventListener('click', () => switchTab('tab-clues'));
@@ -2495,7 +2528,7 @@ function openHub() {
   mbsStopTimer();
   hideAllGameViews();
   $('mymysteryHubScreen').classList.remove('hidden');
-  document.title = 'MyMystery · Integrador v0.13';
+  document.title = 'MyMystery · Integrador v0.15';
   try { localStorage.setItem(HUB_ACTIVE_KEY, 'hub'); } catch (_) {}
 }
 

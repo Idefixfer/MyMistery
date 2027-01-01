@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mymystery-v0.13';
+const CACHE_NAME = 'mymystery-v0.15';
 const ASSETS = [
   './',
   './index.html',
