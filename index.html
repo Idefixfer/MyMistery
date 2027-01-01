@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FAF7F2">
-<title>MyMystery · v0.8</title>
+<link rel="manifest" href="./manifest.json">
+<title>MyMystery · v0.13</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -447,21 +448,116 @@ label.lbl {
   margin-bottom: 14px;
 }
 .notice strong { color: #4A3203; }
+
+.hub-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:12px}
+.game-hub-card{background:var(--surface);border:1px solid var(--border);border-radius:22px;padding:18px;box-shadow:var(--shadow);display:flex;flex-direction:column;justify-content:space-between;gap:12px;text-align:left;transition:transform .14s ease,border-color .14s ease}
+.game-hub-card:hover{transform:translateY(-2px);border-color:var(--accent)}
+.game-hub-emoji{font-size:2rem;line-height:1}
+.game-hub-title{margin:6px 0 4px;font-size:1.25rem}
+.game-hub-desc{margin:0;color:var(--muted);font-size:.88rem}
+
+.mbs-story-pills{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px;margin-top:10px}
+.mbs-pill{border:1.5px solid var(--border);background:var(--surface-alt);color:var(--text);border-radius:10px;min-height:36px;font-weight:800;font-size:.82rem;display:flex;align-items:center;justify-content:center}
+.mbs-pill.active{border-color:var(--accent);background:#F7EAE4;color:var(--accent);box-shadow:0 0 0 2px rgba(200,90,50,.18)}
+.mbs-pill.solved{background:var(--sage-soft);border-color:rgba(88,123,101,.55);color:var(--sage)}
+.mbs-pill.surrendered{background:var(--danger-soft);border-color:rgba(185,58,50,.45);color:var(--danger)}
+
+.mbs-enigma-box{background:linear-gradient(155deg,#FFFDF7 0%,#FDF2E6 100%);border-left:5px solid var(--accent);border-radius:14px;padding:15px 16px;font-size:1.02rem;line-height:1.52;margin:10px 0 12px}
+.mbs-clue-box{background:#FCFBF8;border:1px solid var(--border);border-radius:14px;padding:12px 14px;margin-top:8px}
+.mbs-clue-box.locked{opacity:.72;border-style:dashed}
+.mbs-clue-box.herring{background:#F5F2FB;border-color:#D8CCF0}
+.mbs-clue-box.solution{background:var(--sage-soft);border-color:rgba(88,123,101,.45)}
+.mbs-clue-box.solution.surrendered{background:var(--danger-soft);border-color:rgba(185,58,50,.45)}
+.mbs-guardian-drawer{background:#FBF3E1;border:1px solid #EBD39D;color:#4A3203;border-radius:14px;padding:12px 14px;margin-top:10px;font-size:.9rem}
+.mbs-timer-pill{font-variant-numeric:tabular-nums;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:800;font-size:.86rem;color:#96660B;background:var(--mustard-soft);border:1px solid #EBD39D;padding:3px 10px;border-radius:999px}
+.mbs-quick-ans{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 4px}
+.mbs-quick-tag{font-size:.78rem;font-weight:750;padding:4px 10px;border-radius:8px;background:var(--surface-alt);border:1px solid var(--border);color:var(--muted)}
+.mbs-help-fab{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));width:48px;height:48px;border-radius:999px;border:1px solid var(--accent-dark);background:var(--accent);color:#fff;font-size:1.25rem;font-weight:800;box-shadow:0 8px 20px rgba(42,36,30,.22);z-index:950;display:inline-flex;align-items:center;justify-content:center}
+.pass-box{background:linear-gradient(155deg,#FFFDF7 0%,#FDF2E6 100%);border:2px solid var(--border);border-radius:20px;padding:20px;text-align:center}
+
+
+/* === CABECERAS UNIFICADAS (v0.12) === */
+.game-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+.game-topbar .brand-pill {
+  white-space: nowrap;
+}
+.game-actions-bar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
 </style>
-</head>
 <body>
 <main class="app">
 
-  <!-- PANTALLA INICIAL EN BLANCO (ESTILO GAME BOY) -->
-  <section id="consoleEmptyScreen" class="console-empty">
-    <span class="console-badge">🎮 Consola de misterios · v0.8</span>
+  <!-- PANTALLA INTEGRADORA PRINCIPAL: MYMYSTERY (LANZADOR DE JUEGOS) -->
+  <section id="mymysteryHubScreen" class="console-empty" style="padding-top:34px;">
+    <span class="console-badge">🎮 MyMystery · Integrador v0.13</span>
     <h1>MyMystery</h1>
-    <p>Carga una tarjeta de juego (<code>.json</code>) desde tu dispositivo y empieza la partida al instante. Sin datos acumulados.</p>
+    <p>Elige un juego para abrir su espacio independiente con sus propias pantallas, tarjetas/packs, reglas y autoguardado anti-recargas.</p>
+
+    <div class="hub-grid">
+      <article class="game-hub-card">
+        <div>
+          <div class="game-hub-emoji">🕵️</div>
+          <span class="badge accent" style="margin-top:8px;">WhatsApp · 4–40 jugadores</span>
+          <h2 class="game-hub-title">Culpable</h2>
+          <p class="game-hub-desc">Misterio por WhatsApp con tarjetas <code>.json</code>, reparto secreto, 10 pistas escalonadas, palabras clave ocultas en el buzón y votación final.</p>
+        </div>
+        <button id="btnLaunchCulpable" class="btn primary" type="button" style="width:100%;">▶ Abrir Culpable</button>
+      </article>
+
+      <article class="game-hub-card">
+        <div>
+          <div class="game-hub-emoji">🕯️</div>
+          <span class="badge mustard" style="margin-top:8px;">Presencial · El Guardián</span>
+          <h2 class="game-hub-title">Enigma</h2>
+          <p class="game-hub-desc">Packs de 25 historias con Guardián, <em>Sí / No / Es irrelevante</em>, consulta discreta, 3 pistas con espera en minutos, giro engañabobos y cierre.</p>
+        </div>
+        <button id="btnLaunchEnigma" class="btn soft" type="button" style="width:100%;">▶ Abrir Enigma</button>
+      </article>
+
+      <article class="game-hub-card">
+        <div>
+          <div class="game-hub-emoji">🎭</div>
+          <span class="badge sage" style="margin-top:8px;">En grupo · Paso de turno</span>
+          <h2 class="game-hub-title">Impostor</h2>
+          <p class="game-hub-desc">Deducción rápida en grupo con 1 o 2 impostores, reparto secreto pasando el dispositivo, modos de pista y temporizador de ronda.</p>
+        </div>
+        <button id="btnLaunchImpostor" class="btn soft" type="button" style="width:100%;">▶ Abrir Impostor</button>
+      </article>
+    </div>
+
+    <div class="version-foot">MyMystery · Integrador v0.13 · Sesiones independientes por juego</div>
+    <button id="hubHelpFab" class="mbs-help-fab" type="button" title="Ayuda de MyMystery" aria-label="Ayuda de MyMystery">?</button>
+  </section>
+
+  <!-- PANTALLA DE CARGA CUANDO SE ENTRA A CULPABLE SIN TARJETA -->
+  <section id="culpableEmptyScreen" class="console-empty hidden">
+    <div class="game-topbar" style="max-width:480px; margin:0 auto 14px;">
+      <button id="btnBackHubFromCulpableEmpty" class="btn soft small" type="button">← Menú</button>
+      <span class="brand-pill">🕵️ Culpable</span>
+    </div>
+    <span class="console-badge">🕵️ Juego · Culpable</span>
+    <h1>Culpable</h1>
+    <p>Carga una tarjeta <code>.json</code> o pega un JSON desde el portapapeles para empezar la investigación por WhatsApp.</p>
 
     <div class="cartridge-slot">
       <div class="cartridge-icon">🃏</div>
       <h2 style="margin:0 0 6px; font-size:1.3rem;">Ninguna tarjeta cargada</h2>
-      <p style="margin:0 0 18px; font-size:0.88rem; color:var(--muted);">Selecciona un archivo de historia <code>.json</code> compatible para insertar el cartucho.</p>
+      <p style="margin:0 0 18px; font-size:0.88rem; color:var(--muted);">Selecciona un archivo de historia <code>.json</code> compatible o genera uno nuevo.</p>
       <div style="display:flex; flex-direction:column; gap:10px; align-items:center;">
         <label class="btn primary big" style="cursor:pointer; width:100%; max-width:320px;">
           <span>📂 Cargar tarjeta de juego</span>
@@ -482,28 +578,26 @@ label.lbl {
 
       <div id="emptyLoadStatus" class="status-msg" style="margin-top:12px;"></div>
     </div>
-
-    <div class="version-foot">MyMystery · v0.8 · Autoguardado anti-recargas</div>
+    <button id="culpableEmptyHelpFab" class="mbs-help-fab" type="button" title="Ayuda de Culpable" aria-label="Ayuda de Culpable">?</button>
   </section>
 
   <!-- INTERFAZ ACTIVA CUANDO HAY UNA TARJETA CARGADA -->
-  <div id="consoleActiveScreen" class="hidden">
+  <div id="culpableScreen" class="hidden">
     <header class="hero">
-      <div class="hero-top">
-        <span class="brand-pill">🎮 MyMystery · v0.8</span>
-        <div class="row" style="gap:6px;">
-          <label class="btn soft small" style="cursor:pointer;">
-            <span>📂 Cambiar tarjeta</span>
-            <input id="inputLoadCardActive" type="file" accept=".json,application/json" style="display:none;">
-          </label>
-          <button id="btnQuickPasteActive" class="btn soft small" type="button">📋 Pegar JSON</button>
-        </div>
+      <div class="game-topbar">
+        <button id="btnBackHubFromCulpableActive" class="btn soft small" type="button">← Menú</button>
+        <span class="brand-pill">🕵️ Culpable</span>
       </div>
       <span id="uiEyebrow" class="eyebrow"></span>
       <h1 id="uiTitle"></h1>
       <p id="uiSubtitle"></p>
-      <div class="hero-actions">
-        <button id="btnResetMatch" class="btn soft small" type="button">🔄 Reiniciar esta tarjeta</button>
+      <div class="game-actions-bar">
+        <label class="btn soft small" style="cursor:pointer;">
+          <span>📂 Cambiar tarjeta</span>
+          <input id="inputLoadCardActive" type="file" accept=".json,application/json" style="display:none;">
+        </label>
+        <button id="btnQuickPasteActive" class="btn soft small" type="button">📋 Pegar JSON</button>
+        <button id="btnResetMatch" class="btn soft small" type="button">🔄 Reiniciar</button>
         <button id="btnEjectCard" class="btn danger small" type="button">⏏️ Expulsar tarjeta</button>
       </div>
     </header>
@@ -665,6 +759,7 @@ label.lbl {
       </div>
     </section>
 
+<button id="culpableHelpFab" class="mbs-help-fab" type="button" title="Ayuda de Culpable" aria-label="Ayuda de Culpable">?</button>
     <!-- TAB 7: INFO DE LA TARJETA -->
     <section id="tab-card" class="tab-panel hidden">
       <div class="card" style="border-left:5px solid var(--sage); background:#FAFDFB;">
@@ -686,14 +781,340 @@ label.lbl {
     </section>
   </div>
 
-  <!-- MODAL: GENERADOR DE PROMPT PARA NUEVAS HISTORIAS -->
+
+
+
+
+  <!-- MÓDULO INDEPENDIENTE: ENIGMA (REPLICA EXACTA DE MYBLACKSTORY) -->
+  <div id="enigmaScreen" class="hidden">
+    <section id="mbsEmptyScreen">
+      <div class="game-topbar">
+        <button id="btnBackHubFromEnigmaEmpty" class="btn soft small" type="button">← Menú</button>
+        <span class="brand-pill">🕯️ Enigma</span>
+      </div>
+      <div class="card" style="text-align:center; padding:32px 20px;">
+        <div style="font-size:2.6rem; margin-bottom:8px;">🕯️</div>
+        <span class="badge accent" style="margin-bottom:10px;">Enigma · Deducción lateral</span>
+        <h1 style="margin:6px 0;">Consola de enigmas laterales</h1>
+        <p class="sub" style="max-width:520px; margin:6px auto 22px;">
+          Packs de <strong>25 historias oscuras</strong> para jugar en grupo con Guardián (sin WhatsApp).
+          Cada historia incluye frase inicial, 3 pistas progresivas con espera en <strong>minutos</strong>,
+          giro engañabobos a partir de la 2.ª pista y explicación completa.
+        </p>
+
+        <div style="display:flex; flex-direction:column; gap:10px; align-items:center; max-width:340px; margin:0 auto;">
+          <label class="btn primary big" style="width:100%; cursor:pointer;">
+            <span>📂 Cargar pack (.json)</span>
+            <input id="mbsInputLoadPackEmpty" type="file" accept=".json,application/json" style="display:none;">
+          </label>
+          <button id="mbsBtnTogglePaste" class="btn soft big" type="button" style="width:100%;">📋 Pegar JSON del pack</button>
+          <button id="mbsBtnOpenPromptGen" class="btn soft big" type="button" style="width:100%;">✨ Generar nuevo pack (25)</button>
+          <button id="mbsBtnLoadSample" class="btn small" type="button" style="margin-top:4px;">🧪 Probar con pack de muestra (5 casos)</button>
+        </div>
+
+        <div id="mbsPastePanel" class="hidden" style="max-width:560px; margin:18px auto 0; text-align:left;">
+          <label class="lbl" for="mbsPasteJsonTextarea">Pega aquí el JSON generado por la IA</label>
+          <textarea id="mbsPasteJsonTextarea" class="field" rows="6" style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:.78rem;" placeholder='{"format":"myblackstory-pack", ...}'></textarea>
+          <div class="row" style="justify-content:space-between; margin-top:8px;">
+            <button id="mbsBtnReadClipboard" class="btn soft small" type="button">📥 Leer portapapeles</button>
+            <button id="mbsBtnLoadPasted" class="btn primary small" type="button">▶ Cargar pack pegado</button>
+          </div>
+        </div>
+
+        <div id="mbsEmptyLoadStatus" class="status-msg"></div>
+      </div>
+    </section>
+
+    <div id="mbsActiveScreen" class="hidden">
+      <header class="hero">
+        <div class="game-topbar">
+          <button id="btnBackHubFromEnigmaActive" class="btn soft small" type="button">← Menú</button>
+          <span class="brand-pill">🕯️ Enigma</span>
+        </div>
+        <h1 id="mbsPackTitle">Pack</h1>
+        <p id="mbsPackSubtitle" class="sub"></p>
+        <div class="game-actions-bar">
+          <button id="mbsBtnExportPack" class="btn soft small" type="button">💾 Guardar .json</button>
+          <button id="mbsBtnOpenPromptGenActive" class="btn soft small" type="button">✨ Nuevo prompt</button>
+          <button id="mbsBtnEjectPack" class="btn danger small" type="button">⏏️ Expulsar pack</button>
+        </div>
+        <div class="row" style="margin-top:12px; gap:6px; justify-content:center;">
+          <span id="mbsMetaTheme" class="badge"></span>
+          <span id="mbsMetaDarkness" class="badge accent"></span>
+          <span id="mbsMetaPlace" class="badge"></span>
+          <span id="mbsMetaMode" class="badge"></span>
+          <span id="mbsMetaProgress" class="badge sage"></span>
+        </div>
+      </header>
+
+      <section class="card">
+        <div class="row" style="justify-content:space-between;">
+          <div>
+            <h2 style="margin:0;">Historias del pack</h2>
+            <p class="sub" style="font-size:.82rem;">Pulsa un número para abrirla. Verde = acertada · Rojo = rendidos.</p>
+          </div>
+          <div class="row" style="gap:8px;">
+            <label class="lbl" for="mbsWaitMinutesInput" style="margin:0;">Espera entre pistas (min)</label>
+            <input id="mbsWaitMinutesInput" type="number" min="0" max="60" step="0.5" class="field" style="width:76px; min-height:34px; padding:4px 8px; text-align:center;">
+          </div>
+        </div>
+        <div id="mbsStoryPills" class="mbs-story-pills"></div>
+      </section>
+
+      <section id="mbsStoryCard" class="card">
+        <div class="row" style="justify-content:space-between;">
+          <div>
+            <span id="mbsStoryNumberBadge" class="badge accent">Caso 1</span>
+            <span id="mbsStoryStateBadge" class="badge hidden"></span>
+          </div>
+          <div class="row" style="gap:6px;">
+            <button id="mbsBtnToggleGuardian" class="btn soft small" type="button">👁️ Consulta del Guardián</button>
+            <button id="mbsBtnPrevStory" class="btn soft small" type="button">‹ Anterior</button>
+            <button id="mbsBtnNextStory" class="btn soft small" type="button">Siguiente ›</button>
+            <button id="mbsBtnResetStory" class="btn soft small" type="button" title="Reiniciar solo esta historia">↺ Reiniciar caso</button>
+          </div>
+        </div>
+
+        <div id="mbsGuardianDrawer" class="mbs-guardian-drawer hidden"></div>
+
+        <h2 id="mbsStoryTitle" style="margin-top:10px; font-size:1.35rem;"></h2>
+
+        <div class="mbs-quick-ans">
+          <span class="mbs-quick-tag">Respuestas del Guardián:</span>
+          <span class="mbs-quick-tag" style="color:var(--sage); border-color:rgba(88,123,101,.4);">Sí</span>
+          <span class="mbs-quick-tag" style="color:var(--danger); border-color:rgba(185,58,50,.4);">No</span>
+          <span class="mbs-quick-tag">Es irrelevante</span>
+        </div>
+
+        <div class="lbl" style="margin-top:12px;">Frase inicial (leer en voz alta)</div>
+        <div id="mbsStoryIntro" class="mbs-enigma-box"></div>
+
+        <div class="row" style="justify-content:space-between; margin-top:16px;">
+          <h3 style="margin:0;">Pistas progresivas (3)</h3>
+          <div class="row" style="gap:8px;">
+            <span id="mbsTimerDisplay" class="mbs-timer-pill hidden">⏱ 00:00</span>
+            <button id="mbsBtnSkipWait" class="btn soft small hidden" type="button">Saltar espera</button>
+          </div>
+        </div>
+        <div id="mbsCluesContainer"></div>
+
+        <div style="margin-top:16px;">
+          <div class="row" style="justify-content:space-between;">
+            <h3 style="margin:0; color:#6b46c1;">Giro engañabobos</h3>
+            <span id="mbsHerringLockHint" class="badge">Disponible tras la 2.ª pista</span>
+          </div>
+          <div id="mbsHerringBox" class="mbs-clue-box herring">
+            <div id="mbsHerringContent" class="hidden"></div>
+            <div id="mbsHerringControls" class="row" style="justify-content:space-between;">
+              <span class="sub" style="font-size:.86rem;">A petición de los jugadores cuando lleven al menos 2 pistas reveladas.</span>
+              <button id="mbsBtnRevealHerring" class="btn soft small" type="button" disabled>🃏 Revelar giro engañabobos</button>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:20px; padding-top:14px; border-top:1px solid var(--border);">
+          <div class="row" style="justify-content:space-between;">
+            <span class="lbl" style="margin:0;">Finalizar caso y mostrar solución</span>
+            <div class="row" style="gap:8px;">
+              <button id="mbsBtnSolved" class="btn sage" type="button">✓ Han acertado</button>
+              <button id="mbsBtnSurrender" class="btn danger" type="button">🏳️ Nos rendimos</button>
+            </div>
+          </div>
+
+          <div id="mbsSolutionBox" class="mbs-clue-box solution hidden" style="margin-top:12px;">
+            <div id="mbsSolutionHeader" style="font-weight:800; margin-bottom:6px;"></div>
+            <div id="mbsSolutionText" style="line-height:1.55;"></div>
+            <div id="mbsSolutionHerringWrap" style="margin-top:10px; padding-top:8px; border-top:1px dashed var(--border); font-size:.9rem;"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- MODAL PROMPT ENIGMA (PACK DE 25) -->
+    <div id="mbsPromptModal" class="hidden" style="position:fixed; inset:0; background:rgba(42,36,30,0.48); backdrop-filter:blur(4px); z-index:999; display:flex; align-items:center; justify-content:center; padding:16px;">
+      <section class="card" role="dialog" aria-modal="true" style="width:100%; max-width:720px; max-height:92vh; overflow-y:auto; margin:0;">
+        <div class="row" style="justify-content:space-between; align-items:flex-start; margin-bottom:10px;">
+          <div>
+            <span class="badge accent" style="margin-bottom:6px;">Generador de packs (.json)</span>
+            <h2 style="margin:0;">Crear prompt para pack de 25 historias</h2>
+            <p class="sub" style="margin-top:4px;">Elige los parámetros, copia el prompt y pégalo en tu IA favorita para obtener un pack listo para cargar.</p>
+          </div>
+          <button id="mbsBtnClosePrompt" class="btn soft small" type="button">✕</button>
+        </div>
+
+        <div class="row" style="margin-bottom:10px; gap:10px;">
+          <div class="grow">
+            <label class="lbl" for="mbsPgTheme">Temática</label>
+            <select id="mbsPgTheme" class="field">
+              <option value="Mixto (misterios variados)">Mixto (misterios variados)</option>
+              <option value="Crimen, coartadas y traiciones">Crimen, coartadas y traiciones</option>
+              <option value="Misterio cotidiano e irónico">Misterio cotidiano e irónico</option>
+              <option value="Costa, aislamiento y viajes">Costa, aislamiento y viajes</option>
+              <option value="Intriga social y lujo">Intriga social y lujo</option>
+              <option value="Intriga histórica">Intriga histórica</option>
+              <option value="Insólito / inquietante (sin magia absurda)">Insólito / inquietante</option>
+            </select>
+          </div>
+          <div class="grow">
+            <label class="lbl" for="mbsPgDarkness">Nivel de oscuridad</label>
+            <select id="mbsPgDarkness" class="field">
+              <option value="Suave e irónica">Suave e irónica</option>
+              <option value="Media (misterio oscuro)" selected>Media (misterio oscuro)</option>
+              <option value="Alta (humor negro elegante)">Alta (humor negro elegante)</option>
+              <option value="Muy oscura (sin gore gratuito)">Muy oscura (sin gore gratuito)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row" style="margin-bottom:10px; gap:10px;">
+          <div class="grow">
+            <label class="lbl" for="mbsPgPlaces">Lugares / escenarios</label>
+            <select id="mbsPgPlaces" class="field">
+              <option value="Variados (mixto)">Variados (mixto)</option>
+              <option value="Faros, puertos y barcos">Faros, puertos y barcos</option>
+              <option value="Bodegas, hoteles y cenas privadas">Bodegas, hoteles y cenas privadas</option>
+              <option value="Cabañas, bosques y alta montaña">Cabañas, bosques y alta montaña</option>
+              <option value="Teatros, museos y mansiones">Teatros, museos y mansiones</option>
+              <option value="Trenes, estaciones y aeropuertos">Trenes, estaciones y aeropuertos</option>
+            </select>
+          </div>
+          <div class="grow">
+            <label class="lbl" for="mbsPgMode">Modo de juego</label>
+            <select id="mbsPgMode" class="field">
+              <option value="Clásico con engaño (la causa obvia engaña)">Clásico con engaño</option>
+              <option value="Giros y coartadas (apariencia montada a propósito)">Giros y coartadas</option>
+              <option value="Deducción pura (pistas limpias y lógicas)">Deducción pura</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row" style="margin-bottom:10px; gap:10px;">
+          <div style="min-width:160px;">
+            <label class="lbl" for="mbsPgWaitMin">Espera entre pistas (min)</label>
+            <input id="mbsPgWaitMin" type="number" min="0" max="60" step="0.5" value="2" class="field">
+          </div>
+          <div style="min-width:150px;">
+            <label class="lbl" for="mbsPgCount">Nº de historias</label>
+            <input id="mbsPgCount" type="number" min="5" max="25" value="25" class="field">
+          </div>
+          <div class="grow">
+            <label class="lbl" for="mbsPgIdea">Idea o toque extra opcional</label>
+            <input id="mbsPgIdea" type="text" class="field" placeholder="Ej. «giros ambientados en los años 80»">
+          </div>
+        </div>
+
+        <label class="lbl" for="mbsPgOutput">Prompt maestro listo para copiar</label>
+        <textarea id="mbsPgOutput" class="field" readonly style="min-height:160px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:.77rem; line-height:1.4;"></textarea>
+
+        <div class="row" style="justify-content:space-between; margin-top:12px;">
+          <button id="mbsBtnCopyPrompt" class="btn primary" type="button">📋 Copiar prompt</button>
+          <div class="row" style="gap:6px;">
+            <a class="btn soft small" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">ChatGPT ↗</a>
+            <a class="btn soft small" href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer">Gemini ↗</a>
+            <a class="btn soft small" href="https://copilot.microsoft.com/" target="_blank" rel="noopener noreferrer">Copilot ↗</a>
+          </div>
+        </div>
+        <div id="mbsPgStatus" class="status-msg"></div>
+      </section>
+    </div>
+
+    <!-- MODAL AYUDA (?) DE ENIGMA -->
+    <div id="mbsHelpModal" class="hidden" style="position:fixed; inset:0; background:rgba(42,36,30,0.48); backdrop-filter:blur(4px); z-index:999; display:flex; align-items:center; justify-content:center; padding:16px;">
+      <section class="card" role="dialog" aria-modal="true" style="width:100%; max-width:640px; max-height:88vh; overflow-y:auto; margin:0;">
+        <div class="row" style="justify-content:space-between; align-items:flex-start; margin-bottom:8px;">
+          <div>
+            <span class="badge accent" style="margin-bottom:4px;">Guía rápida</span>
+            <h2 style="margin:0;">Cómo jugar a Enigma</h2>
+          </div>
+          <button id="mbsBtnCloseHelp" class="btn soft small" type="button">✕</button>
+        </div>
+        <div style="font-size:.9rem; color:var(--text);">
+          <p><strong>1. Rol del Guardián:</strong> lee en voz alta la frase inicial y responde únicamente <strong>Sí</strong>, <strong>No</strong> o <strong>Es irrelevante</strong>. Usa <em>«👁️ Consulta del Guardián»</em> para ver la verdad y los puntos clave en privado.</p>
+          <p><strong>2. Tres pistas en minutos:</strong> desbloquea hasta 3 pistas progresivas respetando la espera en minutos configurada (o salta la espera si el grupo se atasca).</p>
+          <p><strong>3. Giro engañabobos:</strong> tras mostrar la 2.ª pista, se habilita el giro engañabobos a petición para desmontar la hipótesis obvia.</p>
+          <p><strong>4. Cierre y packs de 25:</strong> marca <em>«✓ Han acertado»</em> o <em>«🏳️ Nos rendimos»</em> para ver la explicación completa y guardar el progreso.</p>
+        </div>
+      </section>
+    </div>
+
+    <button id="mbsHelpFab" class="mbs-help-fab" type="button" title="Ayuda de Enigma" aria-label="Ayuda de Enigma">?</button>
+  </div>
+
+  <!-- MÓDULO INDEPENDIENTE: IMPOSTOR -->
+  <div id="impostorScreen" class="hidden">
+    <header class="hero">
+      <div class="game-topbar">
+        <button id="btnBackHubFromImpostor" class="btn soft small" type="button">← Menú</button>
+        <span class="brand-pill">🎭 Impostor</span>
+      </div>
+      <span class="eyebrow">Deducción en grupo · Paso de turno</span>
+      <h1>Impostor</h1>
+      <p>Todos conocen la palabra secreta salvo el impostor o impostores. Debate, da pistas y vota.</p>
+    </header>
+
+    <section class="card">
+      <h2>Configurar ronda</h2>
+      <p class="sub">Define jugadores, número de impostores y modo de pista antes de repartir en secreto.</p>
+
+      <div class="row" style="margin-bottom:12px; gap:10px;">
+        <div style="min-width:130px;">
+          <label class="lbl" for="impPlayerCount">Jugadores</label>
+          <input id="impPlayerCount" type="number" min="3" max="20" value="6" class="field">
+        </div>
+        <div style="min-width:130px;">
+          <label class="lbl" for="impCount">Impostores</label>
+          <select id="impCount" class="field">
+            <option value="1">1 impostor</option>
+            <option value="2">2 impostores</option>
+          </select>
+        </div>
+        <div class="grow">
+          <label class="lbl" for="impMode">Modo de juego</label>
+          <select id="impMode" class="field">
+            <option value="A ciegas">A ciegas (no sabe la palabra)</option>
+            <option value="Pista sutil">Pista sutil (recibe categoría)</option>
+            <option value="Palabra trampa">Palabra trampa (recibe pista engañosa)</option>
+          </select>
+        </div>
+      </div>
+
+      <label class="lbl" for="impNamesInput">Nombres separados por coma (opcional)</label>
+      <input id="impNamesInput" type="text" class="field" placeholder="Ej.: Ana, Luis, Marta, Carlos, Elena, Jorge">
+
+      <div class="row" style="margin-top:14px;">
+        <button id="btnDealImpostor" class="btn primary" type="button">🎲 Repartir roles en secreto</button>
+        <button id="btnRevealImpostorResult" class="btn soft" type="button">🕵️ Revelar impostores</button>
+        <button id="btnResetImpostor" class="btn danger" type="button">🔄 Reiniciar</button>
+      </div>
+      <div id="impostorStatus" class="status-msg"></div>
+    </section>
+
+    <section id="impostorPassCard" class="card hidden">
+      <div class="pass-box">
+        <span class="badge accent">Turno privado</span>
+        <h2 id="impTurnTitle" style="margin:8px 0 6px;">Jugador 1</h2>
+        <p id="impTurnInstruction" class="sub" style="margin-bottom:14px;">Pulsa para ver tu rol secreto y pásalo al siguiente jugador al terminar.</p>
+        <div id="impSecretBox" class="notice hidden" style="text-align:left; margin-bottom:14px;"></div>
+        <div class="row" style="justify-content:center; gap:8px;">
+          <button id="btnToggleImpRole" class="btn sage small" type="button">👁️ Ver mi rol</button>
+          <button id="btnNextImpTurn" class="btn primary small" type="button">Siguiente jugador →</button>
+        </div>
+      </div>
+      <div id="impostorFinalReveal" style="margin-top:14px;"></div>
+    </section>
+    <button id="impostorHelpFab" class="mbs-help-fab" type="button" title="Ayuda de Impostor" aria-label="Ayuda de Impostor">?</button>
+  </div>
+
+
+
+  <!-- MODAL: GENERADOR DE PROMPT PARA CULPABLE -->
   <div id="promptGenModal" class="hidden" style="position:fixed; inset:0; background:rgba(42,36,30,0.48); backdrop-filter:blur(4px); z-index:999; display:flex; align-items:center; justify-content:center; padding:16px;">
     <section class="card" role="dialog" aria-modal="true" aria-labelledby="promptGenTitle" style="width:100%; max-width:680px; max-height:90vh; overflow-y:auto; margin:0; position:relative;">
       <div class="row" style="justify-content:space-between; align-items:flex-start; margin-bottom:8px;">
         <div>
           <span class="badge accent" style="margin-bottom:6px;">Creador de tarjetas</span>
           <h2 id="promptGenTitle" style="margin:0;">Generar nueva historia (.json)</h2>
-          <p class="sub" style="margin:4px 0 0;">Configura el tema y el número de personajes, copia el prompt y pégalo en tu IA favorita (ChatGPT, Gemini, Copilot…) para obtener una tarjeta lista para cargar.</p>
+          <p class="sub" style="margin:4px 0 0;">Configura el tema y el número de personajes, copia el prompt y pégalo en tu IA favorita para obtener una tarjeta lista para cargar.</p>
         </div>
         <button id="btnClosePromptGen" class="btn soft small" type="button" aria-label="Cerrar">✕</button>
       </div>
@@ -721,7 +1142,7 @@ label.lbl {
       </div>
 
       <div style="margin-bottom:12px;">
-        <label class="lbl" for="pgCustomIdea">Idea o detalle opcional (ej. «que ocurra en una bodega de La Rioja»)</label>
+        <label class="lbl" for="pgCustomIdea">Idea o detalle opcional</label>
         <input id="pgCustomIdea" type="text" class="field" placeholder="Déjalo vacío para que la IA lo invente por completo…">
       </div>
 
@@ -740,10 +1161,80 @@ label.lbl {
     </section>
   </div>
 
-</main>
 
+  <!-- MODAL AYUDA (?) DE CULPABLE -->
+  <div id="culpableHelpModal" class="hidden" style="position:fixed; inset:0; background:rgba(42,36,30,0.48); backdrop-filter:blur(4px); z-index:999; display:flex; align-items:center; justify-content:center; padding:16px;">
+    <section class="card" role="dialog" aria-modal="true" style="width:100%; max-width:680px; max-height:90vh; overflow-y:auto; margin:0;">
+      <div class="row" style="justify-content:space-between; align-items:flex-start; margin-bottom:8px;">
+        <div>
+          <span class="badge accent" style="margin-bottom:4px;">Guía de mesa · Culpable</span>
+          <h2 style="margin:0;">Cómo jugar a Culpable en mesa y grupo</h2>
+        </div>
+        <button id="btnCloseCulpableHelp" class="btn soft small" type="button">✕</button>
+      </div>
+      <div style="font-size:.9rem; color:var(--text);">
+        <p><strong>1. Historia inicial al grupo:</strong> primero se envía la historia inicial al grupo para poner a todos en contexto antes de repartir roles.</p>
+        <p><strong>2. Reparto y presentación del personaje:</strong> cada jugador recibe su ficha privada, la lee y se presenta en la mesa o el grupo con su personaje (sin desvelar si es culpable).</p>
+        <p><strong>3. Resumen de personajes al grupo:</strong> después se comparte al grupo una lista resumida de los personajes (solo nombre, característica y manía) para que todos tengan a mano quién es quién.</p>
+        <p><strong>4. Mensajes al grupo con código <code>J01</code>, <code>J02</code>…:</strong> durante la investigación, cada jugador envía preguntas, hipótesis o defensas al grupo añadiendo su código (<code>J01</code>, <code>J02</code>…) al final del mensaje. El organizador puede registrar en el <em>Buzón</em> los aportes clave como bitácora y para dar pie a las siguientes pistas.</p>
+        <p><strong>5. El culpable, desvío y humo:</strong> el culpable dispone de 3 excusas preparadas y de <strong>2 palabras clave ocultas</strong> (una de <em>desvío</em> y otra de <em>cortina de humo</em>, 1 uso cada una). Si las cuela con naturalidad en sus mensajes en el grupo (con su código), la app las detecta en silencio para desviar el foco o añadir duda razonable en las pistas siguientes.</p>
+        <p><strong>6. Pistas y votación final:</strong> se van revelando las pistas de forma escalonada (de menor a mayor peso) jugando de forma lineal en la mesa/grupo hasta cerrar la investigación y anotar los votos para revelar al culpable.</p>
+      </div>
+    </section>
+  </div>
+
+
+  <!-- MODAL AYUDA (?) DE IMPOSTOR -->
+  <div id="impostorHelpModal" class="hidden" style="position:fixed; inset:0; background:rgba(42,36,30,0.48); backdrop-filter:blur(4px); z-index:999; display:flex; align-items:center; justify-content:center; padding:16px;">
+    <section class="card" role="dialog" aria-modal="true" style="width:100%; max-width:660px; max-height:90vh; overflow-y:auto; margin:0;">
+      <div class="row" style="justify-content:space-between; align-items:flex-start; margin-bottom:8px;">
+        <div>
+          <span class="badge sage" style="margin-bottom:4px;">Guía de mesa · Impostor</span>
+          <h2 style="margin:0;">Cómo jugar a Impostor</h2>
+        </div>
+        <button id="btnCloseImpostorHelp" class="btn soft small" type="button">✕</button>
+      </div>
+      <div style="font-size:.9rem; color:var(--text);">
+        <p><strong>1. Configuración y reparto en secreto:</strong> eliges el número de jugadores, 1 o 2 impostores, nombres opcionales y la modalidad de juego. Si quieres empezar de cero, pulsa <em>«🔄 Reiniciar»</em> para dejar todo en blanco.</p>
+        <p><strong>2. Las 3 modalidades para el impostor:</strong></p>
+        <ul style="margin:4px 0 10px 18px; padding:0;">
+          <li><strong>A ciegas:</strong> el impostor no conoce la palabra secreta ni recibe ninguna ayuda. Tendrá que improvisar escuchando las pistas del resto.</li>
+          <li><strong>Pista sutil:</strong> el impostor no ve la palabra exacta, pero recibe una pequeña pista o categoría (por ejemplo, <em>«Lluvia y calle»</em>) para orientarse y disimular mejor.</li>
+          <li><strong>Palabra trampa:</strong> el impostor recibe una palabra distinta (pero del mismo entorno) como si fuera la real, lo que le obliga a improvisar cuando las pistas no le cuadren.</li>
+        </ul>
+        <p><strong>3. Turno privado pasando el dispositivo:</strong> cada jugador pulsa <em>«👁️ Ver mi rol»</em> en privado para comprobar si conoce la palabra secreta o si es el impostor, y luego pasa al siguiente jugador.</p>
+        <p><strong>4. Rondas de pistas y debate:</strong> por turnos lineales en la mesa o el grupo, cada persona da una pista relacionada con la palabra secreta sin ser demasiado obvia ni delatarse.</p>
+        <p><strong>5. Votación y resolución:</strong> tras debatir y señalar sospechosos, pulsa <em>«🕵️ Revelar impostores»</em> para mostrar la palabra secreta y quiénes eran los impostores.</p>
+      </div>
+    </section>
+  </div>
+
+
+  <!-- MODAL AYUDA (?) DEL MENÚ PRINCIPAL MYMYSTERY -->
+  <div id="hubHelpModal" class="hidden" style="position:fixed; inset:0; background:rgba(42,36,30,0.48); backdrop-filter:blur(4px); z-index:999; display:flex; align-items:center; justify-content:center; padding:16px;">
+    <section class="card" role="dialog" aria-modal="true" style="width:100%; max-width:680px; max-height:90vh; overflow-y:auto; margin:0;">
+      <div class="row" style="justify-content:space-between; align-items:flex-start; margin-bottom:8px;">
+        <div>
+          <span class="badge accent" style="margin-bottom:4px;">Consola integradora · MyMystery</span>
+          <h2 style="margin:0;">Cómo funciona MyMystery</h2>
+        </div>
+        <button id="btnCloseHubHelp" class="btn soft small" type="button">✕</button>
+      </div>
+      <div style="font-size:.9rem; color:var(--text);">
+        <p><strong>Consola lanzadora:</strong> MyMystery reúne juegos independientes en una misma aplicación web (PWA) con estética editorial cálida y sesiones separadas por módulo.</p>
+        <p><strong>🕵️ Culpable:</strong> misterio lineal por WhatsApp con tarjetas <code>.json</code>, reparto secreto, 10 pistas escalonadas, palabras clave ocultas de desvío y cortina de humo en el buzón y votación final.</p>
+        <p><strong>🕯️ Enigma:</strong> juego presencial del Guardián con packs de historias, respuestas <em>Sí / No / Es irrelevante</em>, consulta discreta, 3 pistas con temporizador en minutos y giro engañabobos.</p>
+        <p><strong>🎭 Impostor:</strong> juego de deducción rápida en grupo con 1 o 2 impostores, reparto secreto pasando el dispositivo, modos de pista y resolución final.</p>
+        <p><strong>Ayuda contextual (?):</strong> cada juego cuenta con su propio botón flotante <code>?</code> con las reglas específicas de su dinámica.</p>
+      </div>
+    </section>
+  </div>
+
+</main>
 <script>
 (function(){
+'use strict';
+
 'use strict';
 
 /* Estado persistido SOLO mientras la tarjeta está activa (anti-recargas accidentales).
@@ -1016,8 +1507,8 @@ function loadCardFromString(raw, statusTargetId) {
     activeCard = normalizeCard(parsed);
     state = createFreshState(activeCard);
     saveSession();
-    $('consoleEmptyScreen').classList.add('hidden');
-    $('consoleActiveScreen').classList.remove('hidden');
+    $('culpableEmptyScreen').classList.add('hidden');
+    $('culpableScreen').classList.remove('hidden');
     initActiveMetaUI();
     switchTab('tab-story');
     setStatus('introStatus', '✓ Tarjeta «' + activeCard.meta.title + '» cargada correctamente.');
@@ -1046,7 +1537,7 @@ $('inputLoadCardActive').addEventListener('change', e => {
 
 function initActiveMetaUI() {
   const M = activeCard.meta;
-  document.title = M.title + ' · MyMystery v0.8';
+  document.title = M.title + ' · Culpable · MyMystery';
   $('uiEyebrow').textContent = M.eyebrow;
   $('uiTitle').textContent = M.title;
   $('uiSubtitle').textContent = M.subtitle || (activeCard.characters.length + ' personajes · Hasta ' + M.maxClues + ' pistas');
@@ -1082,9 +1573,9 @@ $('btnEjectCard').addEventListener('click', () => {
   activeCard = null;
   state = null;
   clearSession();
-  document.title = 'MyMystery · v0.8';
-  $('consoleActiveScreen').classList.add('hidden');
-  $('consoleEmptyScreen').classList.remove('hidden');
+  document.title = 'Culpable · MyMystery';
+  $('culpableScreen').classList.add('hidden');
+  $('culpableEmptyScreen').classList.remove('hidden');
   setStatus('emptyLoadStatus', '');
 });
 
@@ -1956,14 +2447,903 @@ function renderAll() {
   renderVote();
 }
 
-/* Restaurar partida activa si se recargó la página por accidente */
-if (loadSession()) {
-  $('consoleEmptyScreen').classList.add('hidden');
-  $('consoleActiveScreen').classList.remove('hidden');
-  initActiveMetaUI();
-  renderAll();
-  setTimeout(updateTabEdgeIndicators, 60);
-  setStatus('introStatus', '✓ Partida restaurada tras la recarga («' + activeCard.meta.title + '»).');
+/* ===== INTEGRADOR MYMYSTERY + MÓDULOS INDEPENDIENTES (CULPABLE, ENIGMA, IMPOSTOR) ===== */
+const HUB_ACTIVE_KEY = 'mymystery_hub_active_v1';
+const MBS_STORAGE_KEY = 'myblackstory_state_v1';
+const IMPOSTOR_SESSION_KEY = 'mymystery_impostor_session_v1';
+
+let mbsState = {
+  pack: null,
+  currentIndex: 0,
+  waitMinutes: 2,
+  guardianOpen: false,
+  progress: {}
+};
+let mbsTimerInterval = null;
+
+const IMPOSTOR_WORD_POOL = [
+  { word: 'Paraguas', hint: 'Lluvia y calle' },
+  { word: 'Brújula', hint: 'Orientación y viaje' },
+  { word: 'Farol', hint: 'Luz nocturna' },
+  { word: 'Maleta', hint: 'Equipaje y partida' },
+  { word: 'Campana', hint: 'Sonido y aviso' },
+  { word: 'Espejo', hint: 'Reflejo y cristal' },
+  { word: 'Linterna', hint: 'Oscuridad y haz' },
+  { word: 'Llave', hint: 'Cierre y acceso' }
+];
+
+let impostorState = {
+  playerCount: 6,
+  impostorCount: 1,
+  mode: 'A ciegas',
+  namesRaw: '',
+  players: [],
+  turnIdx: 0,
+  roleShown: false,
+  dealt: false,
+  revealed: false
+};
+
+function hideAllGameViews() {
+  ['mymysteryHubScreen', 'culpableEmptyScreen', 'culpableActiveScreen', 'enigmaScreen', 'impostorScreen'].forEach(id => {
+    const el = $(id);
+    if (el) el.classList.add('hidden');
+  });
+}
+
+function openHub() {
+  mbsStopTimer();
+  hideAllGameViews();
+  $('mymysteryHubScreen').classList.remove('hidden');
+  document.title = 'MyMystery · Integrador v0.13';
+  try { localStorage.setItem(HUB_ACTIVE_KEY, 'hub'); } catch (_) {}
+}
+
+function openCulpableModule() {
+  mbsStopTimer();
+  hideAllGameViews();
+  try { localStorage.setItem(HUB_ACTIVE_KEY, 'culpable'); } catch (_) {}
+  if (loadSession() && activeCard && state) {
+    $('culpableScreen').classList.remove('hidden');
+    initActiveMetaUI();
+    renderAll();
+    setTimeout(updateTabEdgeIndicators, 60);
+  } else {
+    $('culpableEmptyScreen').classList.remove('hidden');
+    document.title = 'Culpable · MyMystery';
+  }
+}
+
+/* ===== ENIGMA (REPLICA DE MYBLACKSTORY) ===== */
+function mbsSaveState(){
+  try{ localStorage.setItem(MBS_STORAGE_KEY, JSON.stringify(mbsState)); }catch(_){}
+}
+
+function mbsLoadState(){
+  try{
+    const raw = localStorage.getItem(MBS_STORAGE_KEY);
+    if(!raw) return;
+    const parsed = JSON.parse(raw);
+    if(parsed && parsed.pack && Array.isArray(parsed.pack.stories)){
+      mbsState = Object.assign(mbsState, parsed);
+    }
+  }catch(_){}
+}
+
+function mbsValidatePack(obj){
+  if(!obj || typeof obj !== 'object') throw new Error('El JSON no es un objeto válido.');
+  if(!Array.isArray(obj.stories) || obj.stories.length === 0){
+    throw new Error('Falta la lista "stories" con al menos una historia.');
+  }
+  obj.meta = obj.meta || {};
+  obj.meta.title = obj.meta.title || 'Pack de Enigma';
+  obj.meta.subtitle = obj.meta.subtitle || (obj.stories.length + ' historias de deducción lateral');
+  if(typeof obj.meta.defaultWaitMinutes !== 'number' || isNaN(obj.meta.defaultWaitMinutes)){
+    obj.meta.defaultWaitMinutes = 2;
+  }
+  obj.stories = obj.stories.map((st, idx) => {
+    if(!st.intro || !st.solution || !Array.isArray(st.clues) || st.clues.length < 3){
+      throw new Error('La historia ' + (idx + 1) + ' necesita "intro", 3 "clues" y "solution".');
+    }
+    return {
+      id: st.id || (idx + 1),
+      title: st.title || ('Caso ' + (idx + 1)),
+      intro: String(st.intro),
+      clues: st.clues.slice(0, 3).map(String),
+      redHerring: String(st.redHerring || st.enganabobos || 'No había ningún giro trampa especificado en esta historia.'),
+      keyFacts: Array.isArray(st.keyFacts) ? st.keyFacts.map(String) : [],
+      solution: String(st.solution)
+    };
+  });
+  return obj;
+}
+
+function mbsGetStoryProg(storyId){
+  if(!mbsState.progress[storyId]){
+    mbsState.progress[storyId] = {
+      status: 'pending',
+      cluesShown: 0,
+      herringShown: false,
+      nextClueAt: 0
+    };
+  }
+  return mbsState.progress[storyId];
+}
+
+function mbsFormatMMSS(ms){
+  const totalSec = Math.max(0, Math.ceil(ms / 1000));
+  const m = Math.floor(totalSec / 60);
+  const s = totalSec % 60;
+  return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+}
+
+function mbsGetSamplePack(){
+  return {
+    format: 'myblackstory-pack',
+    schemaVersion: '0.2',
+    meta: {
+      id: 'muestra-enigma',
+      title: 'Pack de muestra · Sombras y Coartadas',
+      subtitle: '5 casos de prueba para estrenar Enigma',
+      theme: 'Mixto',
+      darkness: 'Media (misterio oscuro)',
+      places: 'Faros, bodegas, hoteles y despachos',
+      mode: 'Clásico con engaño',
+      defaultWaitMinutes: 2
+    },
+    stories: [
+      {
+        id: 1,
+        title: 'El faro apagado',
+        intro: 'El faro de Punta Brava lleva dos meses sin luz, pero esta noche el barco de suministros ha encallado exactamente donde habría estado el haz. A bordo no hay rastro de pánico, solo un reloj de bolsillo parado a las 03:14 y una linterna intacta. ¿Qué ocurrió?',
+        clues: [
+          'No había nadie en la torre del faro aquella noche, ni la linterna se apagó por falta de batería.',
+          'El reloj no se detuvo por el golpe contra las rocas, sino por un gesto deliberado antes del impacto.',
+          'Quien iba al timón conocía el canal de memoria y quiso que el barco encallara justo ahí.'
+        ],
+        redHerring: 'El faro sin luz parece la causa obvia del accidente, pero la avería llevaba semanas y el capitán sabía perfectamente que estaba apagado.',
+        keyFacts: [
+          'El faro llevaba apagado dos meses; nadie lo encendió esa noche.',
+          'No hubo víctimas ni accidente fortuito: el encallamiento fue provocado.',
+          'El reloj se detuvo a mano para fingir la hora del golpe.'
+        ],
+        solution: 'El capitán quería cobrar un seguro marítimo fingiendo un naufragio recuperable sin víctimas. Calculó la marea, eligió un banco de arena blanda, detuvo su propio reloj a la hora prevista para simular el impacto y dejó la linterna encendida para aparentar que intentaron maniobrar.'
+      },
+      {
+        id: 2,
+        title: 'La última copa del somelier',
+        intro: 'Tras una cata privada en una bodega subterránea, el somelier aparece muerto junto a una botella de reserva abierta hace diez minutos. Todos los invitados bebieron de la misma añada y ninguno se siente mal, salvo el anfitrión, que ni siquiera probó el vino y está a salvo en su despacho. ¿Cómo ha sucedido?',
+        clues: [
+          'El vino de la botella no estaba envenenado ni en mal estado.',
+          'El somelier no murió por ingerir nada, sino por algo que ocurrió en el espacio cerrado de la bodega.',
+          'La bodega tiene un sistema de ventilación y un mecanismo de cierre que se activó mientras todos brindaban arriba.'
+        ],
+        redHerring: 'La botella abierta y la copa servida hacen pensar en un brindis envenenado o en un vino adulterado, pero la copa estaba intacta y el somelier ni siquiera llegó a beber de ella.',
+        keyFacts: [
+          'El vino no contenía veneno.',
+          'La muerte ocurrió en la bodega, no en la mesa de cata.',
+          'El anfitrión manipuló la ventilación/cierre del sótano.'
+        ],
+        solution: 'El somelier había descubierto un fraude con botellas falsificadas que el anfitrión vendía como añadas exclusivas. Durante la cata, el anfitrión hizo subir al grupo para airear el paladar, cerró el acceso y manipuló la ventilación del sótano para provocar una acumulación letal mientras el somelier bajaba a por otra caja.'
+      },
+      {
+        id: 3,
+        title: 'La habitación 404 cerrada por dentro',
+        intro: 'El huésped de la habitación 404 pide que nadie lo moleste hasta las diez. Al mediodía la camarera entra con la llave maestra tras notar olor a humo frío: la ventana está cerrada con pestillo, la puerta tenía la cadena puesta por dentro y el huésped yace en la cama con el portátil encendido. ¿Qué pasó?',
+        clues: [
+          'Nadie entró ni salió de la habitación durante la madrugada.',
+          'La muerte no tuvo nada que ver con un robo ni con un incendio real.',
+          'El huésped intentó encender algo para quitarse el frío tras un apagón nocturno.'
+        ],
+        redHerring: 'La cadena puesta por dentro y la puerta cerrada sugieren un crimen de cuarto cerrado o un intruso imposible, pero no hubo ningún asesino.',
+        keyFacts: [
+          'No hubo intruso ni homicidio.',
+          'Hubo un apagón y frío en la habitación.',
+          'La causa fue monóxido de carbono de una fuente de calor en espacio cerrado.'
+        ],
+        solution: 'Durante un corte de luz en pleno invierno, el huésped usó una estufa/hornillo portátil en una habitación hermética sin ventilación. El monóxido de carbono lo adormeció hasta morir en la cama; cuando volvió la luz por la mañana, el portátil se reactivó solo.'
+      },
+      {
+        id: 4,
+        title: 'El retrato sin firma',
+        intro: 'En una subasta privada, un coleccionista paga una fortuna por un cuadro recién descubierto y, diez minutos después, lo raja delante de todos con un cúter antes de sonreír y marcharse tranquilo. Nadie llama a la policía. ¿Por qué?',
+        clues: [
+          'El cuadro no era falso ni estaba dañado antes de la compra.',
+          'Al coleccionista no le interesaba la pintura que se veía a simple vista.',
+          'Tanto el comprador como la casa de subastas conocían el valor oculto que había detrás.'
+        ],
+        redHerring: 'Rajar el lienzo parece un ataque de locura o una venganza contra el pintor, pero el coleccionista había pagado precisamente para poder destruirlo legalmente.',
+        keyFacts: [
+          'El cuadro era auténtico y ya pertenecía al comprador.',
+          'No hubo vandalismo ilegal ni delito.',
+          'Lo valioso estaba oculto debajo del lienzo visible.'
+        ],
+        solution: 'El coleccionista era un restaurador experto que había averiguado que debajo del lienzo mediocre se escondía una obra maestra perdida (o un documento histórico invaluable) pegada al bastidor. Como ya era legalmente suyo, no cometió ningún delito al rajar el lienzo superficial delante de los testigos.'
+      },
+      {
+        id: 5,
+        title: 'Dos tazas y un silencio',
+        intro: 'En una cabaña de montaña incomunicada por la nieve encuentran a dos amigos frente a la mesa: ambos llevan abrigo puesto, sobre la mesa hay dos tazas de café a medio beber y una partida de ajedrez sin terminar. Uno está vivo y tranquilo; el otro lleva horas muerto. ¿Qué ocurrió?',
+        clues: [
+          'Los dos bebieron de su propia taza y ninguna tenía veneno.',
+          'La discusión no empezó por el ajedrez ni por dinero.',
+          'El que sigue vivo esperó hasta que el otro no pudiera defenderse de un problema de salud conocido.'
+        ],
+        redHerring: 'La partida a medias y las dos tazas apuntan a un café envenenado durante una pelea de juego, pero ambos cafés eran completamente normales.',
+        keyFacts: [
+          'El café no estaba envenenado.',
+          'El fallecido dependía de una medicación o auxilio urgente.',
+          'El superviviente impidió o retardó la ayuda a propósito.'
+        ],
+        solution: 'El amigo que falleció tenía una alergia grave o dependía de una medicación concreta. Sabiendo que estaban aislados por la tormenta, el otro le escondió el inhalador o la medicina horas antes y simplemente esperó junto a la mesa fingiendo seguir la partida.'
+      }
+    ]
+  };
+}
+
+function mbsStopTimer(){
+  if(mbsTimerInterval){ clearInterval(mbsTimerInterval); mbsTimerInterval = null; }
+}
+
+function mbsUpdateTimerUI(){
+  mbsStopTimer();
+  if(!mbsState.pack) return;
+  const story = mbsState.pack.stories[mbsState.currentIndex];
+  if(!story) return;
+  const prog = mbsGetStoryProg(story.id);
+  const rem = (prog.nextClueAt || 0) - Date.now();
+  const hasWait = prog.cluesShown < 3 && rem > 0 && mbsState.waitMinutes > 0;
+
+  $('mbsTimerDisplay').classList.toggle('hidden', !hasWait);
+  $('mbsBtnSkipWait').classList.toggle('hidden', !hasWait);
+  if(hasWait){
+    $('mbsTimerDisplay').textContent = '⏱ ' + mbsFormatMMSS(rem);
+    mbsTimerInterval = setInterval(() => {
+      const r = (prog.nextClueAt || 0) - Date.now();
+      if(r <= 0){
+        prog.nextClueAt = 0;
+        mbsSaveState();
+        renderEnigma();
+      } else {
+        $('mbsTimerDisplay').textContent = '⏱ ' + mbsFormatMMSS(r);
+      }
+    }, 500);
+  }
+}
+
+function mbsRevealNextClue(story){
+  const prog = mbsGetStoryProg(story.id);
+  if(prog.cluesShown >= 3) return;
+  prog.cluesShown += 1;
+  const mins = Math.max(0, Number(mbsState.waitMinutes) || 0);
+  if(prog.cluesShown < 3 && mins > 0){
+    prog.nextClueAt = Date.now() + mins * 60 * 1000;
+  } else {
+    prog.nextClueAt = 0;
+  }
+  mbsSaveState();
+  renderEnigma();
+}
+
+function renderEnigma(){
+  const hasPack = !!mbsState.pack;
+  $('mbsEmptyScreen').classList.toggle('hidden', hasPack);
+  $('mbsActiveScreen').classList.toggle('hidden', !hasPack);
+  if(!hasPack){
+    mbsStopTimer();
+    return;
+  }
+
+  const m = mbsState.pack.meta;
+  $('mbsPackTitle').textContent = m.title || 'Pack Enigma';
+  $('mbsPackSubtitle').textContent = m.subtitle || '';
+  $('mbsMetaTheme').textContent = '🎭 ' + (m.theme || 'Mixto');
+  $('mbsMetaDarkness').textContent = '🌑 ' + (m.darkness || 'Media');
+  $('mbsMetaPlace').textContent = '📍 ' + (m.places || 'Variado');
+  $('mbsMetaMode').textContent = '⚙️ ' + (m.mode || 'Clásico');
+
+  const solvedCount = mbsState.pack.stories.filter(s => mbsGetStoryProg(s.id).status === 'solved').length;
+  const surrCount = mbsState.pack.stories.filter(s => mbsGetStoryProg(s.id).status === 'surrendered').length;
+  $('mbsMetaProgress').textContent = `✓ ${solvedCount} · 🏳️ ${surrCount} · Total ${mbsState.pack.stories.length}`;
+  $('mbsWaitMinutesInput').value = mbsState.waitMinutes;
+
+  const pillsRoot = $('mbsStoryPills');
+  pillsRoot.replaceChildren();
+  mbsState.pack.stories.forEach((st, idx) => {
+    const prog = mbsGetStoryProg(st.id);
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'mbs-pill' + (idx === mbsState.currentIndex ? ' active' : '') + (prog.status === 'solved' ? ' solved' : (prog.status === 'surrendered' ? ' surrendered' : ''));
+    btn.textContent = idx + 1;
+    btn.title = st.title;
+    btn.addEventListener('click', () => {
+      mbsState.currentIndex = idx;
+      mbsState.guardianOpen = false;
+      mbsSaveState();
+      renderEnigma();
+    });
+    pillsRoot.appendChild(btn);
+  });
+
+  const story = mbsState.pack.stories[mbsState.currentIndex] || mbsState.pack.stories[0];
+  const prog = mbsGetStoryProg(story.id);
+
+  const gDrawer = $('mbsGuardianDrawer');
+  gDrawer.classList.toggle('hidden', !mbsState.guardianOpen);
+  if(mbsState.guardianOpen){
+    const factsHtml = (story.keyFacts && story.keyFacts.length)
+      ? ('<div style="margin-top:8px;"><strong>Puntos clave para responder Sí/No/Irrelevante:</strong><ul style="margin:4px 0 0 18px;">' + story.keyFacts.map(f => '<li>' + escapeHtml(f) + '</li>').join('') + '</ul></div>')
+      : '';
+    gDrawer.innerHTML = '<div><strong>🕵️ Verdad del caso:</strong> ' + escapeHtml(story.solution) + '</div>' + factsHtml;
+  }
+
+  $('mbsStoryNumberBadge').textContent = `Caso ${mbsState.currentIndex + 1} / ${mbsState.pack.stories.length}`;
+  const sBadge = $('mbsStoryStateBadge');
+  if(prog.status === 'solved'){
+    sBadge.className = 'badge sage';
+    sBadge.textContent = '✓ Han acertado';
+  } else if(prog.status === 'surrendered'){
+    sBadge.className = 'badge';
+    sBadge.style.background = 'var(--danger-soft)';
+    sBadge.style.color = 'var(--danger)';
+    sBadge.textContent = '🏳️ Nos rendimos';
+  } else {
+    sBadge.className = 'badge hidden';
+  }
+
+  $('mbsBtnPrevStory').disabled = mbsState.currentIndex <= 0;
+  $('mbsBtnNextStory').disabled = mbsState.currentIndex >= mbsState.pack.stories.length - 1;
+  $('mbsStoryTitle').textContent = story.title;
+  $('mbsStoryIntro').textContent = story.intro;
+
+  const cluesRoot = $('mbsCluesContainer');
+  cluesRoot.replaceChildren();
+  const labels = ['Pista 1 (sutil)', 'Pista 2 (intermedia)', 'Pista 3 (casi resuelta)'];
+  const now = Date.now();
+  const waitRemaining = Math.max(0, (prog.nextClueAt || 0) - now);
+
+  for(let i = 0; i < 3; i++){
+    const box = document.createElement('div');
+    const isShown = prog.cluesShown > i;
+    const isNext = prog.cluesShown === i;
+    const isWaiting = isNext && waitRemaining > 0 && mbsState.waitMinutes > 0;
+
+    box.className = 'mbs-clue-box' + (!isShown ? ' locked' : '');
+    if(isShown){
+      box.innerHTML = `<div class="lbl" style="color:var(--accent);margin-bottom:4px;">${labels[i]}</div><div>${escapeHtml(story.clues[i])}</div>`;
+    } else if(isNext){
+      const row = document.createElement('div');
+      row.className = 'row';
+      row.style.justifyContent = 'space-between';
+      const info = document.createElement('span');
+      info.className = 'sub';
+      info.style.fontSize = '.88rem';
+      info.textContent = isWaiting ? `${labels[i]} — en espera de tiempo...` : `${labels[i]} — lista para mostrar`;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'btn primary small';
+      btn.disabled = isWaiting;
+      btn.textContent = isWaiting ? '⏳ Esperando...' : `🔍 Mostrar ${labels[i].split(' (')[0]}`;
+      btn.addEventListener('click', () => mbsRevealNextClue(story));
+      row.append(info, btn);
+      box.appendChild(row);
+    } else {
+      box.innerHTML = `<span class="sub" style="font-size:.86rem;">🔒 ${labels[i]} — desbloquea primero la pista anterior</span>`;
+    }
+    cluesRoot.appendChild(box);
+  }
+
+  const canRevealHerring = prog.cluesShown >= 2 && !prog.herringShown;
+  $('mbsHerringLockHint').textContent = prog.herringShown ? 'Giro revelado' : (prog.cluesShown >= 2 ? 'Disponible a petición' : 'Disponible tras la 2.ª pista');
+  $('mbsHerringContent').classList.toggle('hidden', !prog.herringShown);
+  $('mbsHerringControls').classList.toggle('hidden', prog.herringShown);
+  $('mbsBtnRevealHerring').disabled = !canRevealHerring;
+  if(prog.herringShown){
+    $('mbsHerringContent').innerHTML = `<div class="lbl" style="color:#6b46c1;margin-bottom:4px;">Giro engañabobos</div><div>${escapeHtml(story.redHerring)}</div>`;
+  }
+
+  const isFinished = prog.status === 'solved' || prog.status === 'surrendered';
+  $('mbsSolutionBox').classList.toggle('hidden', !isFinished);
+  if(isFinished){
+    $('mbsSolutionBox').className = 'mbs-clue-box solution' + (prog.status === 'surrendered' ? ' surrendered' : '');
+    $('mbsSolutionHeader').textContent = prog.status === 'solved' ? '🎉 Caso resuelto — Explicación completa:' : '🏳️ Se han rendido — Explicación completa:';
+    $('mbsSolutionText').textContent = story.solution;
+    $('mbsSolutionHerringWrap').innerHTML = `<strong>🃏 Giro engañabobos:</strong> ${escapeHtml(story.redHerring)}`;
+  }
+
+  mbsUpdateTimerUI();
+}
+
+function mbsBuildPackPrompt(){
+  const theme = $('mbsPgTheme').value;
+  const darkness = $('mbsPgDarkness').value;
+  const places = $('mbsPgPlaces').value;
+  const mode = $('mbsPgMode').value;
+  const waitMin = Number($('mbsPgWaitMin').value) || 2;
+  let count = parseInt($('mbsPgCount').value || '25', 10);
+  if(isNaN(count) || count < 5) count = 5;
+  if(count > 25) count = 25;
+  const idea = ($('mbsPgIdea').value || '').trim();
+
+  return [
+    'Eres un diseñador experto en juegos de misterio y pensamiento lateral estilo Black Stories.',
+    `Genera UN pack completo de exactamente ${count} historias en formato JSON 100 % compatible con Enigma (MyBlackStory).`,
+    '',
+    'PARÁMETROS DEL PACK:',
+    `- Temática: ${theme}`,
+    `- Nivel de oscuridad: ${darkness}`,
+    `- Lugares / escenarios: ${places}`,
+    `- Modo de juego: ${mode}`,
+    `- Tiempo de espera entre pistas por defecto (en minutos): ${waitMin}`,
+    idea ? `- Idea o toque adicional: ${idea}` : '',
+    '- Idioma: español natural, intrigante y bien redactado.',
+    '',
+    'REGLAS ESTRICTAS DE SALIDA:',
+    '1. Devuelve ÚNICAMENTE un objeto JSON válido (sin texto explicativo antes ni después, o en un archivo .json descargable).',
+    '2. Escapa correctamente cualquier comilla doble interna (\") para que JSON.parse funcione sin errores.',
+    `3. "stories" debe contener exactamente ${count} objetos con "id" correlativo del 1 al ${count}.`,
+    '4. Cada historia debe tener: "title", "intro", "clues" (3 pistas progresivas), "redHerring" (giro engañabobos), "keyFacts" (3 puntos clave para el Guardián) y "solution" (explicación completa).',
+    '',
+    'ESTRUCTURA JSON EXACTA:',
+    '{',
+    '  "format": "myblackstory-pack",',
+    '  "schemaVersion": "0.2",',
+    '  "meta": {',
+    '    "id": "identificador-en-kebab-case",',
+    '    "title": "Título del pack",',
+    '    "subtitle": "Breve descripción en una línea",',
+    `    "theme": "${theme}",`,
+    `    "darkness": "${darkness}",`,
+    `    "places": "${places}",`,
+    `    "mode": "${mode}",`,
+    `    "defaultWaitMinutes": ${waitMin}`,
+    '  },',
+    '  "stories": [',
+    '    {',
+    '      "id": 1,',
+    '      "title": "Título del caso",',
+    '      "intro": "Frase inicial que lee el Guardián...",',
+    '      "clues": ["Pista 1 sutil", "Pista 2 intermedia", "Pista 3 casi resuelta"],',
+    '      "redHerring": "Giro engañabobos que desmonta la hipótesis obvia...",',
+    '      "keyFacts": ["Hecho clave 1", "Hecho clave 2", "Hecho clave 3"],',
+    '      "solution": "Explicación completa del suceso..."',
+    '    }',
+    '  ]',
+    '}'
+  ].filter(Boolean).join('\n');
+}
+
+function mbsRefreshPrompt(){
+  $('mbsPgOutput').value = mbsBuildPackPrompt();
+}
+
+function mbsLoadPackObject(obj, statusId){
+  const pack = mbsValidatePack(obj);
+  mbsState.pack = pack;
+  mbsState.currentIndex = 0;
+  mbsState.waitMinutes = pack.meta.defaultWaitMinutes;
+  mbsState.guardianOpen = false;
+  mbsState.progress = {};
+  mbsSaveState();
+  renderEnigma();
+  if(statusId) setStatus(statusId, '✓ Pack cargado correctamente.');
+}
+
+$('mbsInputLoadPackEmpty').addEventListener('change', async e => {
+  const f = e.target.files && e.target.files[0];
+  if(!f) return;
+  try{
+    const obj = extractJsonObject(await f.text());
+    mbsLoadPackObject(obj, 'mbsEmptyLoadStatus');
+  }catch(err){
+    setStatus('mbsEmptyLoadStatus', 'Error al cargar: ' + err.message, true);
+  }finally{ e.target.value = ''; }
+});
+
+$('mbsBtnTogglePaste').addEventListener('click', () => {
+  $('mbsPastePanel').classList.toggle('hidden');
+  setStatus('mbsEmptyLoadStatus', '');
+});
+
+$('mbsBtnReadClipboard').addEventListener('click', async () => {
+  const ta = $('mbsPasteJsonTextarea');
+  ta.focus();
+  if(navigator.clipboard && typeof navigator.clipboard.readText === 'function'){
+    try{
+      const clip = await navigator.clipboard.readText();
+      if(clip && clip.trim()){
+        ta.value = clip.trim();
+        setStatus('mbsEmptyLoadStatus', '✓ JSON pegado desde el portapapeles. Pulsa «Cargar pack pegado».');
+        return;
+      }
+    }catch(_){}
+  }
+  setStatus('mbsEmptyLoadStatus', 'Pega el JSON manualmente dentro del cuadro y pulsa «Cargar pack pegado».');
+});
+
+$('mbsBtnLoadPasted').addEventListener('click', () => {
+  try{
+    const obj = extractJsonObject($('mbsPasteJsonTextarea').value);
+    mbsLoadPackObject(obj, 'mbsEmptyLoadStatus');
+  }catch(err){
+    setStatus('mbsEmptyLoadStatus', 'Error al leer el JSON pegado: ' + err.message, true);
+  }
+});
+
+$('mbsBtnLoadSample').addEventListener('click', () => {
+  mbsLoadPackObject(mbsGetSamplePack(), 'mbsEmptyLoadStatus');
+});
+
+$('mbsWaitMinutesInput').addEventListener('change', e => {
+  const val = Math.max(0, Math.min(60, Number(e.target.value) || 0));
+  mbsState.waitMinutes = val;
+  if(mbsState.pack) mbsState.pack.meta.defaultWaitMinutes = val;
+  mbsSaveState();
+  renderEnigma();
+});
+
+$('mbsBtnToggleGuardian').addEventListener('click', () => {
+  mbsState.guardianOpen = !mbsState.guardianOpen;
+  mbsSaveState();
+  renderEnigma();
+});
+
+$('mbsBtnSkipWait').addEventListener('click', () => {
+  if(!mbsState.pack) return;
+  const story = mbsState.pack.stories[mbsState.currentIndex];
+  mbsGetStoryProg(story.id).nextClueAt = 0;
+  mbsSaveState();
+  renderEnigma();
+});
+
+$('mbsBtnRevealHerring').addEventListener('click', () => {
+  if(!mbsState.pack) return;
+  const story = mbsState.pack.stories[mbsState.currentIndex];
+  const prog = mbsGetStoryProg(story.id);
+  if(prog.cluesShown < 2) return;
+  prog.herringShown = true;
+  mbsSaveState();
+  renderEnigma();
+});
+
+$('mbsBtnSolved').addEventListener('click', () => {
+  if(!mbsState.pack) return;
+  const story = mbsState.pack.stories[mbsState.currentIndex];
+  const prog = mbsGetStoryProg(story.id);
+  prog.status = 'solved';
+  prog.nextClueAt = 0;
+  mbsSaveState();
+  renderEnigma();
+});
+
+$('mbsBtnSurrender').addEventListener('click', () => {
+  if(!mbsState.pack) return;
+  const story = mbsState.pack.stories[mbsState.currentIndex];
+  const prog = mbsGetStoryProg(story.id);
+  prog.status = 'surrendered';
+  prog.nextClueAt = 0;
+  mbsSaveState();
+  renderEnigma();
+});
+
+$('mbsBtnResetStory').addEventListener('click', () => {
+  if(!mbsState.pack) return;
+  const story = mbsState.pack.stories[mbsState.currentIndex];
+  delete mbsState.progress[story.id];
+  mbsSaveState();
+  renderEnigma();
+});
+
+$('mbsBtnPrevStory').addEventListener('click', () => {
+  if(mbsState.currentIndex > 0){
+    mbsState.currentIndex -= 1;
+    mbsState.guardianOpen = false;
+    mbsSaveState();
+    renderEnigma();
+  }
+});
+
+$('mbsBtnNextStory').addEventListener('click', () => {
+  if(mbsState.pack && mbsState.currentIndex < mbsState.pack.stories.length - 1){
+    mbsState.currentIndex += 1;
+    mbsState.guardianOpen = false;
+    mbsSaveState();
+    renderEnigma();
+  }
+});
+
+$('mbsBtnEjectPack').addEventListener('click', () => {
+  if(!confirm('¿Salir de este pack? Se limpiará la vista actual (puedes guardarlo antes como .json).')) return;
+  mbsState.pack = null;
+  mbsState.progress = {};
+  mbsState.currentIndex = 0;
+  mbsState.guardianOpen = false;
+  mbsSaveState();
+  renderEnigma();
+});
+
+$('mbsBtnExportPack').addEventListener('click', () => {
+  if(!mbsState.pack) return;
+  const blob = new Blob([JSON.stringify(mbsState.pack, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  const slug = (mbsState.pack.meta.id || 'enigma-pack').replace(/[^a-z0-9-_]/gi, '-');
+  a.href = url;
+  a.download = slug + '.json';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1500);
+});
+
+function mbsOpenPromptModal(){
+  mbsRefreshPrompt();
+  $('mbsPromptModal').classList.remove('hidden');
+  setStatus('mbsPgStatus', '');
+}
+$('mbsBtnOpenPromptGen').addEventListener('click', mbsOpenPromptModal);
+$('mbsBtnOpenPromptGenActive').addEventListener('click', mbsOpenPromptModal);
+$('mbsBtnClosePrompt').addEventListener('click', () => $('mbsPromptModal').classList.add('hidden'));
+$('mbsPromptModal').addEventListener('click', e => {
+  if(e.target === $('mbsPromptModal')) $('mbsPromptModal').classList.add('hidden');
+});
+['mbsPgTheme','mbsPgDarkness','mbsPgPlaces','mbsPgMode','mbsPgWaitMin','mbsPgCount','mbsPgIdea'].forEach(id => {
+  $(id).addEventListener('input', mbsRefreshPrompt);
+  $(id).addEventListener('change', mbsRefreshPrompt);
+});
+$('mbsBtnCopyPrompt').addEventListener('click', async () => {
+  mbsRefreshPrompt();
+  const ok = await copyTextToClipboard($('mbsPgOutput').value);
+  setStatus('mbsPgStatus', ok ? '✓ Prompt copiado. Pégalo en tu IA y carga el .json resultante en Enigma.' : 'No se pudo copiar automáticamente.', !ok);
+});
+
+$('mbsHelpFab').addEventListener('click', () => $('mbsHelpModal').classList.remove('hidden'));
+$('mbsBtnCloseHelp').addEventListener('click', () => $('mbsHelpModal').classList.add('hidden'));
+$('mbsHelpModal').addEventListener('click', e => {
+  if(e.target === $('mbsHelpModal')) $('mbsHelpModal').classList.add('hidden');
+});
+
+function openEnigmaModule() {
+  hideAllGameViews();
+  $('enigmaScreen').classList.remove('hidden');
+  document.title = 'Enigma · MyMystery';
+  try { localStorage.setItem(HUB_ACTIVE_KEY, 'enigma'); } catch (_) {}
+  mbsLoadState();
+  renderEnigma();
+}
+
+/* ===== IMPOSTOR ===== */
+function saveImpostorSession() {
+  try { localStorage.setItem(IMPOSTOR_SESSION_KEY, JSON.stringify(impostorState)); } catch (_) {}
+}
+
+function loadImpostorSession() {
+  try {
+    const raw = localStorage.getItem(IMPOSTOR_SESSION_KEY);
+    if (!raw) return false;
+    impostorState = Object.assign(impostorState, JSON.parse(raw));
+    return true;
+  } catch (_) { return false; }
+}
+
+function renderImpostorUI() {
+  if ($('impPlayerCount')) $('impPlayerCount').value = impostorState.playerCount;
+  if ($('impCount')) $('impCount').value = String(impostorState.impostorCount);
+  if ($('impMode')) $('impMode').value = impostorState.mode;
+  if ($('impNamesInput')) $('impNamesInput').value = impostorState.namesRaw;
+
+  const passCard = $('impostorPassCard');
+  if (!passCard) return;
+  if (!impostorState.dealt || !impostorState.players.length) {
+    passCard.classList.add('hidden');
+    saveImpostorSession();
+    return;
+  }
+  passCard.classList.remove('hidden');
+  const p = impostorState.players[impostorState.turnIdx] || impostorState.players[0];
+  $('impTurnTitle').textContent = 'Turno de ' + p.name + ' (' + (impostorState.turnIdx + 1) + '/' + impostorState.players.length + ')';
+  $('impTurnInstruction').textContent = 'Pulsa «Ver mi rol» en privado y después «Siguiente jugador →».';
+
+  const secBox = $('impSecretBox');
+  if (secBox) {
+    secBox.classList.toggle('hidden', !impostorState.roleShown);
+    if (p.isImpostor) {
+      let extra = 'No conoces la palabra secreta.';
+      if (impostorState.mode === 'Pista sutil') extra = 'Pista sutil: ' + p.hint + '.';
+      if (impostorState.mode === 'Palabra trampa') extra = 'Palabra trampa: «' + p.trapWord + '» (no es la palabra real).';
+      secBox.innerHTML = '<strong>🎭 Eres el IMPOSTOR</strong><br>' + escapeHtml(extra);
+    } else {
+      secBox.innerHTML = '<strong>🕵️ Jugador normal</strong><br>La palabra secreta es: <strong>' + escapeHtml(p.secretWord) + '</strong>.';
+    }
+  }
+
+  const revEl = $('impostorFinalReveal');
+  if (revEl) {
+    if (impostorState.revealed) {
+      const imps = impostorState.players.filter(x => x.isImpostor).map(x => x.name);
+      const baseWord = impostorState.players[0] ? impostorState.players[0].secretWord : '';
+      revEl.innerHTML =
+        '<div class="reveal-box">' +
+          '<h2>🎭 Resolución de la ronda</h2>' +
+          '<p><strong>Palabra secreta:</strong> ' + escapeHtml(baseWord) + '</p>' +
+          '<p><strong>Impostor(es):</strong> ' + escapeHtml(imps.join(', ')) + '</p>' +
+        '</div>';
+    } else {
+      revEl.innerHTML = '';
+    }
+  }
+  saveImpostorSession();
+}
+
+function openImpostorModule() {
+  mbsStopTimer();
+  hideAllGameViews();
+  $('impostorScreen').classList.remove('hidden');
+  document.title = 'Impostor · MyMystery';
+  try { localStorage.setItem(HUB_ACTIVE_KEY, 'impostor'); } catch (_) {}
+  loadImpostorSession();
+  renderImpostorUI();
+}
+
+if ($('btnLaunchCulpable')) $('btnLaunchCulpable').addEventListener('click', openCulpableModule);
+if ($('btnLaunchEnigma')) $('btnLaunchEnigma').addEventListener('click', openEnigmaModule);
+if ($('btnLaunchImpostor')) $('btnLaunchImpostor').addEventListener('click', openImpostorModule);
+if ($('btnBackHubFromCulpableEmpty')) $('btnBackHubFromCulpableEmpty').addEventListener('click', openHub);
+
+if ($('btnBackHubFromCulpableActive')) $('btnBackHubFromCulpableActive').addEventListener('click', openHub);
+
+if ($('btnBackHubFromEnigmaEmpty')) $('btnBackHubFromEnigmaEmpty').addEventListener('click', openHub);
+if ($('btnBackHubFromEnigmaActive')) $('btnBackHubFromEnigmaActive').addEventListener('click', openHub);
+if ($('btnBackHubFromImpostor')) $('btnBackHubFromImpostor').addEventListener('click', openHub);
+
+if ($('btnDealImpostor')) {
+  $('btnDealImpostor').addEventListener('click', () => {
+    let pCount = parseInt(($('impPlayerCount') && $('impPlayerCount').value) || '6', 10);
+    if (isNaN(pCount) || pCount < 3) pCount = 3;
+    if (pCount > 20) pCount = 20;
+    let iCount = parseInt(($('impCount') && $('impCount').value) || '1', 10);
+    if (isNaN(iCount) || iCount < 1) iCount = 1;
+    if (iCount >= pCount) iCount = 1;
+    const mode = ($('impMode') && $('impMode').value) || 'A ciegas';
+    const namesRaw = ($('impNamesInput') && $('impNamesInput').value) || '';
+    const customNames = namesRaw.split(',').map(s => s.trim()).filter(Boolean);
+
+    const players = [];
+    for (let i = 0; i < pCount; i++) {
+      players.push({ name: customNames[i] || ('Jugador ' + (i + 1)), isImpostor: false, secretWord: '', hint: '', trapWord: '' });
+    }
+    const impIndices = shuffle(players.map((_, idx) => idx)).slice(0, iCount);
+    const chosenEntry = IMPOSTOR_WORD_POOL[Math.floor(Math.random() * IMPOSTOR_WORD_POOL.length)];
+    const trapEntry = IMPOSTOR_WORD_POOL[(Math.floor(Math.random() * (IMPOSTOR_WORD_POOL.length - 1)) + 1) % IMPOSTOR_WORD_POOL.length];
+
+    players.forEach((p, idx) => {
+      p.isImpostor = impIndices.includes(idx);
+      p.secretWord = chosenEntry.word;
+      p.hint = chosenEntry.hint;
+      p.trapWord = trapEntry.word;
+    });
+
+    impostorState = {
+      playerCount: pCount,
+      impostorCount: iCount,
+      mode,
+      namesRaw,
+      players,
+      turnIdx: 0,
+      roleShown: false,
+      dealt: true,
+      revealed: false
+    };
+    renderImpostorUI();
+    setStatus('impostorStatus', '✓ Roles repartidos. Empieza el turno de ' + players[0].name + '.');
+  });
+}
+if ($('btnToggleImpRole')) {
+  $('btnToggleImpRole').addEventListener('click', () => {
+    impostorState.roleShown = !impostorState.roleShown;
+    renderImpostorUI();
+  });
+}
+if ($('btnNextImpTurn')) {
+  $('btnNextImpTurn').addEventListener('click', () => {
+    if (!impostorState.players.length) return;
+    impostorState.roleShown = false;
+    impostorState.turnIdx = (impostorState.turnIdx + 1) % impostorState.players.length;
+    renderImpostorUI();
+  });
+}
+
+if ($('btnResetImpostor')) {
+  $('btnResetImpostor').addEventListener('click', () => {
+    if (!confirm('¿Reiniciar Impostor y dejar todo en blanco para volver a empezar?')) return;
+    impostorState = {
+      playerCount: 6,
+      impostorCount: 1,
+      mode: 'A ciegas',
+      namesRaw: '',
+      players: [],
+      turnIdx: 0,
+      roleShown: false,
+      dealt: false,
+      revealed: false
+    };
+    try { localStorage.removeItem(IMPOSTOR_SESSION_KEY); } catch (_) {}
+    renderImpostorUI();
+    setStatus('impostorStatus', '✓ Juego reiniciado en blanco.');
+  });
+}
+
+if ($('btnRevealImpostorResult')) {
+  $('btnRevealImpostorResult').addEventListener('click', () => {
+    if (!impostorState.dealt) {
+      setStatus('impostorStatus', 'Primero reparte los roles de la ronda.', true);
+      return;
+    }
+    impostorState.revealed = true;
+    renderImpostorUI();
+  });
+}
+
+if ('serviceWorker' in navigator && window.isSecureContext !== false) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })
+      .then(reg => { try { reg.update(); } catch (_) {} })
+      .catch(() => {});
+  });
+}
+
+(function bootHub() {
+  let savedView = 'hub';
+  try { savedView = localStorage.getItem(HUB_ACTIVE_KEY) || 'hub'; } catch (_) {}
+  if (savedView === 'culpable') {
+    openCulpableModule();
+  } else if (savedView === 'enigma') {
+    openEnigmaModule();
+  } else if (savedView === 'impostor') {
+    openImpostorModule();
+  } else {
+    openHub();
+  }
+})();
+
+
+if ($('culpableHelpFab') && $('culpableHelpModal')) {
+  $('culpableHelpFab').addEventListener('click', () => $('culpableHelpModal').classList.remove('hidden'));
+}
+if ($('btnCloseCulpableHelp') && $('culpableHelpModal')) {
+  $('btnCloseCulpableHelp').addEventListener('click', () => $('culpableHelpModal').classList.add('hidden'));
+}
+if ($('culpableHelpModal')) {
+  $('culpableHelpModal').addEventListener('click', e => {
+    if (e.target === $('culpableHelpModal')) $('culpableHelpModal').classList.add('hidden');
+  });
+}
+if ($('impostorHelpFab') && $('impostorHelpModal')) {
+  $('impostorHelpFab').addEventListener('click', () => $('impostorHelpModal').classList.remove('hidden'));
+}
+if ($('btnCloseImpostorHelp') && $('impostorHelpModal')) {
+  $('btnCloseImpostorHelp').addEventListener('click', () => $('impostorHelpModal').classList.add('hidden'));
+}
+if ($('impostorHelpModal')) {
+  $('impostorHelpModal').addEventListener('click', e => {
+    if (e.target === $('impostorHelpModal')) $('impostorHelpModal').classList.add('hidden');
+  });
+}
+
+
+if ($('hubHelpFab') && $('hubHelpModal')) {
+  $('hubHelpFab').addEventListener('click', () => $('hubHelpModal').classList.remove('hidden'));
+}
+if ($('btnCloseHubHelp') && $('hubHelpModal')) {
+  $('btnCloseHubHelp').addEventListener('click', () => $('hubHelpModal').classList.add('hidden'));
+}
+if ($('hubHelpModal')) {
+  $('hubHelpModal').addEventListener('click', e => {
+    if (e.target === $('hubHelpModal')) $('hubHelpModal').classList.add('hidden');
+  });
+}
+if ($('culpableEmptyHelpFab') && $('culpableHelpModal')) {
+  $('culpableEmptyHelpFab').addEventListener('click', () => $('culpableHelpModal').classList.remove('hidden'));
 }
 
 })();

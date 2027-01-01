@@ -1,0 +1,495 @@
+{
+  "format": "mymystery-card",
+  "schemaVersion": "0.6",
+  "meta": {
+    "id": "zafiro-de-medianoche",
+    "eyebrow": "Cena de Fin de Año · Misterio",
+    "title": "El Zafiro de Medianoche",
+    "subtitle": "Un robo imposible en Villa Valderrama antes de las doce campanadas",
+    "badge": "💎",
+    "maxClues": 10,
+    "minPlayers": 4,
+    "maxPlayers": 25,
+    "defaultPlayers": 20,
+    "defaultCountryPrefix": "34",
+    "culpritLabel": "LADRÓN",
+    "detectiveLabel": "DETECTIVE",
+    "itemName": "el Zafiro de Medianoche",
+    "locationName": "Villa Valderrama",
+    "hostCharacter": "Don Aurelio Valderrama",
+    "desvioPrefix": "PALABRA-DESVÍO",
+    "humoPrefix": "PALABRA-HUMO",
+    "voteOpenMessage": "🗳️ *SE CIERRA LA INVESTIGACIÓN · ¡HORA DE VOTAR!*\nEscribidme por privado (o en el grupo, según prefiráis) a qué *personaje* acusáis de haber robado el Zafiro de Medianoche. ¡En cuanto estén todos los votos revelaremos la verdad! 💎🕵️",
+    "smokeNote": "\n_(🌫️ Nota: un testigo añade que con tanto ir y venir de copas en la cena, nadie puede jurar la hora exacta de los movimientos.)_"
+  },
+  "introStory": "🥂✨ *FIN DE AÑO EN VILLA VALDERRAMA · EL ZAFIRO DE MEDIANOCHE* 💎🕰️\n\nLa lluvia golpea suavemente los ventanales mientras dentro resuenan las copas de cava, la música en directo y las risas de una noche que prometía ser inolvidable. El anfitrión, *Don Aurelio Valderrama*, ha reunido a un grupo tan selecto como imprevisible en torno a una mesa de gala para despedir el año.\n\n🕯️ *La joya de la corona:* En el despacho contiguo al salón, sobre un cojín de terciopelo azul y bajo una vitrina de cristal blindado, reposaba *el Zafiro de Medianoche* — una gema legendaria asegurada en una cifra astronómica que Don Aurelio iba a mostrar justo antes de las doce campanadas.\n\n🚨 *El golpe:* Hace apenas unos minutos, alguien se acercó a comprobar que todo estaba listo… y el silencio se hizo en toda la casa. La vitrina está abierta, *no hay ni un solo cristal roto*, la alarma no llegó a sonar y *el Zafiro ha desaparecido*. Sobre el terciopelo vacío solo queda una tarjeta sin firmar con una frase burlona: _«Las mejores promesas no llegan a medianoche»_.\n\n🕵️ *¿Qué pasa ahora?* Todos tenéis un motivo para estar en esta casa, una *característica* que os delata, una *manía* difícil de disimular y un *secreto* que preferiríais callar. Estad atentos al móvil: en breve recibiréis por privado vuestro personaje y vuestro código (`J01`, `J02`…).\n\n💬 *Durante la cena* irán llegando hasta *10 pistas* al grupo. Preguntad, sospechad, defended vuestra coartada con vuestro código al final… y descubrid quién se ha llevado el Zafiro antes de que acabe la noche. 🎭🔥",
+  "hidingSpots": [
+    "el doble fondo de la bandeja de los turrones en la cocina",
+    "el interior del florero grande junto al balcón del salón",
+    "el bolsillo interior del abrigo verde del recibidor",
+    "la caja de las luces de Navidad bajo el aparador",
+    "el fondo de la champanera vacía junto a la mesa auxiliar"
+  ],
+  "characters": [
+    {
+      "id": 1,
+      "name": "Elena Santamaría",
+      "role": "Joyera y tasadora",
+      "hook": "Tasó el Zafiro meses atrás y conoce su cierre secreto.",
+      "motive": "Su taller acumula deudas con un proveedor extranjero y necesita liquidez antes de enero.",
+      "method": "desbloqueó el cierre oculto de la vitrina sin dejar ni un arañazo.",
+      "clueTrait": "un resto casi invisible de cera de engaste blanco",
+      "excuses": [
+        "Estuve toda la primera parte revisando el cierre de mi pendiente en el baño.",
+        "Cuando hablasteis del despacho yo estaba brindando con la anfitriona en la cocina.",
+        "Si yo hubiera querido el Zafiro habría bastado con falsificar el informe de tasación hace meses."
+      ],
+      "trait": "Lleva siempre un pañuelo de seda azul marino en la muñeca.",
+      "quirk": "Gira su anillo dos veces cada vez que alguien menciona el dinero.",
+      "secret": "Aprobó hace un mes la tasación de una joya falsa para salvar un encargo."
+    },
+    {
+      "id": 2,
+      "name": "Mateo Villalobos",
+      "role": "Arquitecto de interiores",
+      "hook": "Reformó el despacho y conoce sus puntos ciegos.",
+      "motive": "Un cliente le dejó impagada la última obra y el banco le reclama el crédito.",
+      "method": "aprovechó el ángulo muerto del marco de la vitrina que él mismo diseñó.",
+      "clueTrait": "polvo muy fino de escayola gris en el filo de la moqueta",
+      "excuses": [
+        "Salí al pasillo solo a hacer una llamada sobre una obra urgente.",
+        "Yo diseñé esa vitrina para lucir la joya, sería absurdo robar mi propio trabajo.",
+        "Preguntadle al DJ si no me vio sentado junto a la ventana durante el primer plato."
+      ],
+      "trait": "Se fija en el techo y las esquinas antes que en la gente.",
+      "quirk": "Golpea suavemente la mesa con el dedo al contar los segundos.",
+      "secret": "Diseñó un pasadizo de servicio en una reforma anterior que no figura en los planos."
+    },
+    {
+      "id": 3,
+      "name": "Carmen Orozco",
+      "role": "Sumiller y enóloga",
+      "hook": "Servía las copas cerca del despacho y vio quién se ausentaba.",
+      "motive": "Quiere comprar una pequeña bodega familiar antes de que la vendan a un fondo.",
+      "method": "entró con la bandeja de servicio y deslizó el pestillo en silencio.",
+      "clueTrait": "un leve cerco de vino tinto joven sobre el borde de la mesa del despacho",
+      "excuses": [
+        "Entré y salí del pasillo varias veces solo para cambiar las botellas enfriándose.",
+        "Mi trabajo esta noche es vigilar las copas, por eso me fijo en todo el mundo.",
+        "Si alguien derramó vino cerca del despacho, cualquiera pudo dejar una copa ahí."
+      ],
+      "trait": "Huele todas las copas antes de probarlas, incluso el agua.",
+      "quirk": "Alinea las botellas de la mesa por altura cuando se pone nerviosa.",
+      "secret": "Sirvió una botella carísima equivocada al principio de la noche y espera que nadie lo note."
+    },
+    {
+      "id": 4,
+      "name": "Javier \"Javi\" Navarro",
+      "role": "Fotógrafo de eventos",
+      "hook": "Lleva cámara y captó reflejos clave sin darse cuenta.",
+      "motive": "Necesita reponer un equipo carísimo que perdió en un viaje.",
+      "method": "usó la excusa de hacer fotos de ambiente para quedarse solo cinco minutos.",
+      "clueTrait": "una pequeña tapa negra de objetivo junto a la estantería",
+      "excuses": [
+        "Estaba probando la luz del pasillo para la foto grupal de medianoche.",
+        "Las tapas de cámara se me caen en todos los eventos, pregúntale a cualquiera.",
+        "Solo pasé por ahí buscando el mejor encuadre del salón."
+      ],
+      "trait": "Lleva una pequeña cámara colgada incluso en los brindis.",
+      "quirk": "Guiña un ojo como si encuadrara una foto cuando escucha una mentira.",
+      "secret": "Hizo una foto indiscreta en la entrada que dos invitados preferirían borrar."
+    },
+    {
+      "id": 5,
+      "name": "Sofía Benítez",
+      "role": "Periodista de sucesos",
+      "hook": "Investiga un caso antiguo ligado al origen del Zafiro.",
+      "motive": "Quería recuperar una prueba vinculada a la verdadera procedencia de la joya.",
+      "method": "abrió la vitrina con una lámina fina y se llevó la joya para fotografiarla y ocultarla.",
+      "clueTrait": "un pequeño recorte de periódico doblado con notas a lápiz",
+      "excuses": [
+        "Mi interés por el Zafiro es periodístico, no económico.",
+        "Estuve hablando de la historia del robo del siglo con medio salón.",
+        "Si yo hubiera tenido algo que ocultar no habría traído mis apuntes a la cena."
+      ],
+      "trait": "Siempre lleva un lápiz pequeño escondido detrás de la oreja.",
+      "quirk": "Anota mentalmente las horas exactas de todo lo que oye.",
+      "secret": "Publicó el año pasado un rumor sobre Don Aurelio que nunca llegó a confirmar."
+    },
+    {
+      "id": 6,
+      "name": "Alejandro \"Álex\" Ruiz",
+      "role": "Chef y banquetero",
+      "hook": "Controla tiempos de cocina y salidas de platos.",
+      "motive": "Le han subido el alquiler del obrador y teme cerrar en primavera.",
+      "method": "aprovechó el revuelo del cambio de platos para entrar por la puerta interior.",
+      "clueTrait": "un toque sutil de ralladura de naranja y azúcar quemado en el tirador",
+      "excuses": [
+        "Yo no he salido del ritmo de cocina más que para saludar en los entrantes.",
+        "Todos los platos pasan por mis manos y por las de dos personas más.",
+        "¿Quién puede demostrar a qué minuto exacto se abrió esa vitrina?"
+      ],
+      "trait": "Tiene un aroma inconfundible a vainilla y especias tostadas.",
+      "quirk": "Se seca las manos en una servilleta de tela cada tres minutos.",
+      "secret": "El plato estrella de esta noche lleva un ingrediente improvisado tras un pequeño desastre en cocina."
+    },
+    {
+      "id": 7,
+      "name": "Lucía Mendoza",
+      "role": "Restauradora de arte",
+      "hook": "Reconoce falsificaciones y réplicas con un vistazo.",
+      "motive": "Necesita financiar un estudio de restauración propio.",
+      "method": "sabía exactamente cómo sujetar la montura para no activar el resorte antiguo.",
+      "clueTrait": "un hilo fino de algodón de guante blanco enganchado en la esquina",
+      "excuses": [
+        "Solo miré la vitrina de lejos porque me fascinan los marcos antiguos.",
+        "Los guantes de algodón los lleva también cualquiera que cuide piezas delicadas.",
+        "Si hubiera querido cambiarla por una réplica habría dejado algo en su lugar."
+      ],
+      "trait": "Se sienta muy recta y jamás apoya los codos en la mesa.",
+      "quirk": "Ajusta sus gafas con la punta de los dedos cuando sospecha de alguien.",
+      "secret": "Confundió una restauración menor con un retoque propio que aún no ha confesado."
+    },
+    {
+      "id": 8,
+      "name": "Diego Castellanos",
+      "role": "Exsocio empresario",
+      "hook": "Mantiene una vieja disputa económica con la familia anfitriona.",
+      "motive": "Cree que la familia le debe una compensación desde la venta de su antigua empresa.",
+      "method": "forzó con maña el pestillo trasero sin tocar el cristal frontal.",
+      "clueTrait": "la marca húmeda de un sello de lacre roto",
+      "excuses": [
+        "Vinimos a hacer las paces por Fin de Año, sería suicida montar un escándalo.",
+        "Estuve discutiendo de fútbol y negocios con la mesa entera.",
+        "Muchos saben que yo no tengo buena relación con el dinero de esa familia, por eso es fácil culparme."
+      ],
+      "trait": "Habla con voz grave y pausada que llama la atención de la mesa.",
+      "quirk": "Revisa el reloj de pulsera cada vez que alguien nombra a Don Aurelio.",
+      "secret": "Tiene una carta de un abogado en el bolsillo lista para entregar mañana."
+    },
+    {
+      "id": 9,
+      "name": "Valeria Durán",
+      "role": "Relacionista pública",
+      "hook": "Organizó la lista de invitados y conoce alianzas de casi todos.",
+      "motive": "Una campaña le salió mal y tiene que devolver un adelanto urgente.",
+      "method": "tenía copia temporal de la llave para coordinar la entrada de invitados.",
+      "clueTrait": "perfume intenso floral que aún persiste junto al escritorio",
+      "excuses": [
+        "Como coordinadora de la noche es normal que haya entrado a dejar cosas en el despacho.",
+        "La mitad de los invitados usan perfumes parecidos esta noche.",
+        "Yo solo me encargué de que todos estuvierais cómodos."
+      ],
+      "trait": "Saluda a todo el mundo por su nombre completo y con una sonrisa perfecta.",
+      "quirk": "Comprueba los mensajes del móvil boca abajo sobre el mantel.",
+      "secret": "Invitó a una persona de esta cena sin consultárselo al anfitrión."
+    },
+    {
+      "id": 10,
+      "name": "Marcos Fuentes",
+      "role": "Técnico de sonido e iluminación",
+      "hook": "Maneja luces y música; notó un corte en el ambiente.",
+      "motive": "Un comprador canceló un alquiler grande y le dejó con un agujero de caja.",
+      "method": "provocó una breve bajada de luz en el pasillo para moverse sin ser visto.",
+      "clueTrait": "un trocito de cinta aislante negra junto al marco de la puerta",
+      "excuses": [
+        "Los fallos de luz pasan en casas antiguas cuando se enchufan demasiadas cosas.",
+        "La cinta aislante la uso en los cables del salón, cualquiera la pudo pisar.",
+        "Yo estaba en la mesa de mezclas cuando empezasteis a brindar."
+      ],
+      "trait": "Lleva siempre una pequeña linterna de bolsillo en la chaqueta.",
+      "quirk": "Tararea el ritmo de la canción de fondo con el pie.",
+      "secret": "Dejó un cable suelto en el pasillo antes de empezar y le da miedo que alguien tropiece."
+    },
+    {
+      "id": 11,
+      "name": "Inés Gallardo",
+      "role": "Abogada matrimonialista",
+      "hook": "Guarda confidencias delicadas de dos invitados de la mesa.",
+      "motive": "Quiere zanjar un litigio personal en silencio antes del nuevo año.",
+      "method": "deslizó una tarjeta rígida en el cierre lateral y volvió al salón sin correr.",
+      "clueTrait": "una esquina doblada de una tarjeta de visita color marfil",
+      "excuses": [
+        "Entré un segundo al pasillo buscando cobertura para una llamada confidencial.",
+        "Si faltan tarjetas mías, hoy he repartido media caja.",
+        "No mezclo mi vida profesional con las cenas de amigos."
+      ],
+      "trait": "Mantiene una mirada serena y difícil de leer durante los debates.",
+      "quirk": "Dobla las servilletas en triángulos perfectos mientras escucha.",
+      "secret": "Conoce el testamento preliminar de un pariente lejano de Don Aurelio."
+    },
+    {
+      "id": 12,
+      "name": "Pablo Serrano",
+      "role": "Coleccionista privado",
+      "hook": "Buscaba una pieza idéntica y su interés levanta sospechas.",
+      "motive": "Lleva años obsesionado con completar su colección privada.",
+      "method": "estudió la vitrina durante los saludos y actuó en el primer brindis.",
+      "clueTrait": "una pequeña lente de aumento olvidada en la repisa",
+      "excuses": [
+        "Todo coleccionista mira las vitrinas con ojos de niño, eso no me hace ladrón.",
+        "Mi lupa se me debió caer cuando enseñaba una moneda antigua antes de cenar.",
+        "Si hubiera querido el Zafiro habría hecho una oferta formal."
+      ],
+      "trait": "Habla de antigüedades como si fueran personas de la familia.",
+      "quirk": "Saca una pequeña lupa del bolsillo cuando algo brilla demasiado.",
+      "secret": "Intentó comprar el Zafiro en privado el verano pasado y le dijeron que no."
+    },
+    {
+      "id": 13,
+      "name": "Nuria del Río",
+      "role": "Actriz de teatro",
+      "hook": "Maestra del disimulo; difícil saber cuándo finge.",
+      "motive": "Necesita financiar la gira de su pequeña compañía teatral.",
+      "method": "hizo una entrada rápida fingiendo buscar el aseo y salió sonriendo.",
+      "clueTrait": "una pequeña pluma negra de su chal de fiesta",
+      "excuses": [
+        "Con tanto movimiento en el salón las plumas de mi chal están por toda la casa.",
+        "Estaba repasando una anécdota divertida cuando me visteis volver.",
+        "A los actores siempre nos acusan de mentir, qué fácil es señalarme."
+      ],
+      "trait": "Tiene una risa teatral que contagia a media mesa.",
+      "quirk": "Se toca el chal cada vez que alguien la señala en broma.",
+      "secret": "Estuvo a punto de no venir porque discutió con un invitado en la puerta."
+    },
+    {
+      "id": 14,
+      "name": "Héctor Cabrera",
+      "role": "Escolta retirado",
+      "hook": "Observa entradas, salidas y llaves como segunda naturaleza.",
+      "motive": "Necesita cubrir un gasto médico familiar inesperado.",
+      "method": "sabía exactamente qué ángulo evitar y cuándo nadie miraba el pasillo.",
+      "clueTrait": "la huella limpia de una suela de goma estriada muy marcada",
+      "excuses": [
+        "Salí a echar un vistazo por pura costumbre profesional, nada más.",
+        "Mis zapatos dejan esa marca en cualquier suelo pulido.",
+        "Si yo hubiera vigilado la vitrina en serio, nadie la habría abierto."
+      ],
+      "trait": "Se coloca siempre de espaldas a la pared para ver la puerta.",
+      "quirk": "Cuenta cuántas personas salen y entran al salón.",
+      "secret": "Guarda la copia de una llave vieja de la casa desde hace años por seguridad."
+    },
+    {
+      "id": 15,
+      "name": "Beatriz \"Bea\" Soler",
+      "role": "Diseñadora de vestuario",
+      "hook": "Sabe qué llevaba cada cual y si sobraba algo en los abrigos.",
+      "motive": "Necesita capital para su próxima colección independiente.",
+      "method": "ocultó la joya momentáneamente entre telas dobladas antes de salir.",
+      "clueTrait": "un pequeño alfiler de cabeza nacarada en el suelo",
+      "excuses": [
+        "Los alfileres siempre viajan conmigo por si alguien se rompe una costura.",
+        "Estuve ayudando a arreglar un botón en la entrada durante los aperitivos.",
+        "No tengo por qué acercarme a ninguna joya que no sea de atrezo."
+      ],
+      "trait": "Se fija en los botones, telas y costuras de cada invitado.",
+      "quirk": "Endereza los collares o corbatas ajenas cuando pasa cerca.",
+      "secret": "El abrigo más caro del recibidor tiene un pequeño descosido que ella arregló en secreto."
+    },
+    {
+      "id": 16,
+      "name": "Raúl Pascual",
+      "role": "Contable y auditor",
+      "hook": "Detectó un movimiento de dinero raro antes de la cena.",
+      "motive": "Tiene pérdidas fuertes en una inversión que intentó ocultar.",
+      "method": "abrió el cajón donde estaba la llave de repuesto mientras fingía revisar un correo.",
+      "clueTrait": "un recibo arrugado con cifras tachadas a bolígrafo azul",
+      "excuses": [
+        "Siempre llevo recibos y notas en el bolsillo, eso no prueba nada.",
+        "Entré al despacho buscando un bolígrafo y no vi la vitrina abierta.",
+        "Los números son fríos, pero las sospechas de esta mesa son puro teatro."
+      ],
+      "trait": "Lleva un bolígrafo azul clásico en el bolsillo interior.",
+      "quirk": "Suma mentalmente lo que cuesta cada botella que se abre.",
+      "secret": "Encontró un descuadre en los gastos de la fiesta y aún no sabe si decirlo."
+    },
+    {
+      "id": 17,
+      "name": "Clara Ibáñez",
+      "role": "Psicóloga clínica",
+      "hook": "Lee gestos y nerviosismos en la mesa con precisión.",
+      "motive": "Quiere pagar el traspaso de una consulta propia en enero.",
+      "method": "aprovechó que todos se distrajeron con su charla sobre lenguaje no verbal.",
+      "clueTrait": "un papelito con una lista de palabras subrayadas",
+      "excuses": [
+        "Escribo notas mentales en cualquier sitio, es deformación profesional.",
+        "Yo me he dedicado a escucharos toda la noche, no a vigilar la vitrina.",
+        "Si estáis nerviosos es normal, pero no proyectéis en mí vuestras dudas."
+      ],
+      "trait": "Escucha en silencio y asiente lentamente antes de responder.",
+      "quirk": "Inclina la cabeza a un lado cuando alguien se justifica demasiado.",
+      "secret": "Anotó tres gestos nerviosos de la mesa durante los aperitivos y no quiere enseñarlos."
+    },
+    {
+      "id": 18,
+      "name": "Óscar Molina",
+      "role": "Cerrajero y manitas",
+      "hook": "Conoce cerraduras, cajas y aperturas sin forzar.",
+      "motive": "Le robaron la furgoneta de trabajo y necesita reponer herramientas.",
+      "method": "accionó el mecanismo interno en menos de diez segundos sin ruido.",
+      "clueTrait": "una minúscula viruta metálica junto al zócalo",
+      "excuses": [
+        "Que sepa abrir cerraduras no significa que vaya abriendo las de mis amigos.",
+        "Esa viruta podía llevar días ahí de cualquier reparación.",
+        "Estuve toda la cena arreglando el pestillo de una silla en el salón."
+      ],
+      "trait": "Tiene manos fuertes y conoce el sonido de cada cerradura.",
+      "quirk": "Juega con un pequeño llavero metálico dentro del bolsillo.",
+      "secret": "Abrió sin querer un cajón del despacho buscando un abridor antes de cenar."
+    },
+    {
+      "id": 19,
+      "name": "Alicia Vega",
+      "role": "Crítica gastronómica",
+      "hook": "Atenta a cada detalle de la cena y a los despistes de la mesa.",
+      "motive": "Quiere saldar una deuda antigua tras cerrar su revista digital.",
+      "method": "se levantó entre plato y plato con el móvil en la mano para no levantar sospechas.",
+      "clueTrait": "una mancha mínima de tinta sepia de su libreta de notas",
+      "excuses": [
+        "Tomaba notas de los vinos en el pasillo porque en el salón había demasiado ruido.",
+        "Todo el mundo sabe que no suelto mi libreta ni en Fin de Año.",
+        "He estado demasiado ocupada comentando los entrantes como para robar nada."
+      ],
+      "trait": "Describe los sabores y los silencios con metáforas elegantes.",
+      "quirk": "Hace un pequeño gesto con la mano antes de dar una opinión seria.",
+      "secret": "Escribió una crítica durísima en secreto sobre un restaurante de un invitado."
+    },
+    {
+      "id": 20,
+      "name": "Gabriel \"Gabi\" Ponce",
+      "role": "DJ y animador",
+      "hook": "Tiene visión panorámica de la sala y de quién entra y sale.",
+      "motive": "Necesita pagar un crédito para su nuevo equipo de sonido.",
+      "method": "dejó una mezcla automática de cinco minutos y cruzó el pasillo con total calma.",
+      "clueTrait": "un pequeño adaptador de audio olvidado cerca de la puerta",
+      "excuses": [
+        "Dejé la música puesta solo para ir al servicio y volver.",
+        "Con tanto cable arriba y abajo es milagro que no se me pierdan más cosas.",
+        "Si hubiera salido mucho rato se habría notado en la música."
+      ],
+      "trait": "Nunca deja de sonreír ni de vigilar el ambiente de la pista.",
+      "quirk": "Marca el compás en el borde del vaso con la uña.",
+      "secret": "Dejó sonar una lista automática diez minutos para poder picar algo en cocina."
+    },
+    {
+      "id": 21,
+      "name": "Miriam Lozano",
+      "role": "Conservadora de museo",
+      "hook": "Conoce la procedencia real y la historia del Zafiro.",
+      "motive": "Quiere devolver de forma clandestina una pieza que considera mal adjudicada.",
+      "method": "la extrajo sujetándola solo por el borde trasero como en vitrinas de museo.",
+      "clueTrait": "una nota con una fecha histórica antigua junto al marco",
+      "excuses": [
+        "Si alguien respeta el patrimonio soy yo; nunca dañaría ni robaría una pieza así.",
+        "Estuve contando anécdotas históricas del Zafiro a quien quiso oírme.",
+        "Mi papel aquí es proteger su legado, no hacerlo desaparecer."
+      ],
+      "trait": "Habla con respeto casi reverente de las piezas antiguas.",
+      "quirk": "Se lleva la mano al pecho cuando escucha una teoría disparatada.",
+      "secret": "Sospecha desde hace meses que el Zafiro tiene un gemelo guardado en un archivo."
+    },
+    {
+      "id": 22,
+      "name": "Fernando \"Fer\" Gil",
+      "role": "Bróker e inversor",
+      "hook": "Habló de negocios arriesgados antes de que sonara la alarma.",
+      "motive": "Una operación arriesgada le ha dejado un margen negativo que vence el 2 de enero.",
+      "method": "salió fingiendo atender una llamada de bolsa y abrió la vitrina con rapidez.",
+      "clueTrait": "un billete doblado con una cifra escrita en una esquina",
+      "excuses": [
+        "Hoy todo el mundo habla de dinero y mercados, no me convierte en ladrón.",
+        "Llevaba un rato buscando cobertura en el balcón, no en el despacho.",
+        "Con lo que muevo en un día, esta joya sería un riesgo absurdo."
+      ],
+      "trait": "Se mueve con prisa elegante, como si cerrara un trato en cada brindis.",
+      "quirk": "Mira la pantalla del móvil de reojo cada dos minutos.",
+      "secret": "Perdió una apuesta fuerte justo antes de venir y está intentando disimularlo."
+    },
+    {
+      "id": 23,
+      "name": "Silvia León",
+      "role": "Florista y escenógrafa",
+      "hook": "Preparó los centros de mesa y estuvo junto al despacho antes de empezar.",
+      "motive": "Un pedido enorme de bodas se canceló y se quedó sin liquidez.",
+      "method": "aprovechó cuando fue a recolocar un centro floral para sacar la joya.",
+      "clueTrait": "un pétalo seco y un trocito de alambre verde junto a la vitrina",
+      "excuses": [
+        "Estuve retocando flores en toda la casa antes de sentarnos.",
+        "El alambre verde lo uso en todos los centros del salón, no solo en el despacho.",
+        "No sé ni cuánto vale esa piedra, yo solo pienso en los arreglos."
+      ],
+      "trait": "Desprende un aroma suave a eucalipto y flores recién cortadas.",
+      "quirk": "Coloca los centros de mesa unos milímetros más al centro cada vez que pasa.",
+      "secret": "Escondió una pequeña nota personal bajo uno de los jarrones del salón."
+    },
+    {
+      "id": 24,
+      "name": "Daniel \"Dani\" Cruz",
+      "role": "Repartidor y mensajero",
+      "hook": "Entregó un paquete sospechoso justo antes de la cena.",
+      "motive": "Necesita dinero rápido para pagar la reparación de su vehículo de trabajo.",
+      "method": "volvió a entrar con la excusa de dejar un sobre olvidado en el despacho.",
+      "clueTrait": "una pegatina desprendida de un resguardo de envío",
+      "excuses": [
+        "Entregué un paquete en la entrada y me invitaron a quedarme a brindar.",
+        "Las pegatinas de envío se me quedan pegadas en los abrigos cada día.",
+        "Si hubiera querido robarla no habría vuelto a la vista de todos."
+      ],
+      "trait": "Lleva zapatillas cómodas y llega antes que nadie a cualquier puerta.",
+      "quirk": "Golpea suavemente dos veces la mesa antes de decir una sospecha.",
+      "secret": "Entregó un paquete sin remitente claro en el despacho media hora antes de cenar."
+    },
+    {
+      "id": 25,
+      "name": "Patricia \"Patri\" Rey",
+      "role": "Prima de la familia anfitriona",
+      "hook": "Conoce las costumbres de la casa y los trapos sucios familiares.",
+      "motive": "Siempre sintió que merecía una parte de la herencia familiar.",
+      "method": "sabía exactamente dónde estaba la llave de reserva sin necesidad de buscarla.",
+      "clueTrait": "un pequeño llavero dorado antiguo fuera de su sitio habitual",
+      "excuses": [
+        "En esta casa me he criado, claro que conozco dónde se guarda cada cosa.",
+        "¿Por qué iba a robar en la cena de mi propia familia?",
+        "Estaba ayudando a preparar las uvas cuando notasteis que faltaba el Zafiro."
+      ],
+      "trait": "Conoce las manías de toda la familia Valderrama al dedillo.",
+      "quirk": "Suelta una ceja levantada cuando alguien exagera una excusa.",
+      "secret": "Escuchó una conversación privada de Don Aurelio en el pasillo y no se atreve a repetirla."
+    }
+  ],
+  "clueTemplates": {
+    "desvio": "🌀🔍 *PISTA {num}/{maxClues} — Giro inesperado*\n{noteSnippet}Alguien recuerda haber visto a *{herringName}* cerca del despacho repitiendo su manía ({herringQuirkLower}). Además, *{thirdName}* confirma que su secreto personal («{herringSecret}») la puso bastante nerviosa hace un rato.",
+    "steps": {
+      "1": "🚨💎 *PISTA 1/{maxClues} — El descubrimiento en {locationName}*\n*{hostCharacter}* abre la puerta del despacho y salta la alarma en la mesa: ¡*{itemName}* ha desaparecido de la vitrina! El cristal *no está roto*, la alarma no sonó y sobre el terciopelo azul queda la tarjeta burlona.",
+      "2": "🔎✨ *PISTA 2/{maxClues} — Primer indicio*\nEn el suelo del despacho aparece algo fuera de lugar: {thiefClueTrait}. Y de paso, en la cena alguien comenta la anécdota de *{witnessName}*: {witnessQuirkLower}",
+      "3": "🕰️📡 *PISTA 3/{maxClues} — La ventana horaria*\nLlega un aviso de la empresa de seguridad: el sensor del pasillo marcó un único movimiento extraño durante *15 minutos* entre el aperitivo y el primer plato. Varios invitados notaron también a *{herringName}* con su característica habitual ({herringTraitLower}).",
+      "4": "👀🗣️ *PISTA 4/{maxClues} — Testimonio cruzado*\n*{witnessName}* recuerda haber visto a dos personas levantarse hacia el pasillo en ese tramo: una era *{herringName}* (que disimulaba su manía: {herringQuirkLower}) y la otra podría encajar con *{thiefName}*.",
+      "5": "🧣🔑 *PISTA 5/{maxClues} — Secretos en la mesa*\n{noteSnippet}Al revisar el recibidor sale a relucir un rumor sobre *{herringName}*: «{herringSecret}». ¿Será solo un secreto personal o tiene algo que ver con el robo?",
+      "6": "📞💼 *PISTA 6/{maxClues} — La mesa investiga*\n{noteSnippet}Una llamada inesperada confirma que el culpable no solo buscaba dinero rápido: tenía un *motivo personal o económico muy concreto* antes de medianoche. Por otro lado, *{thirdName}* no para de repetir su manía ({thirdQuirkLower}) cada vez que se menciona el despacho.",
+      "7": "💸🔥 *PISTA 7/{maxClues} — El móvil del robo*\nCorre un rumor serio por la mesa: alguien cercano a *{thiefName}* suelta un apuro importante — «{thiefMotive}». Además, no pasó desapercibido su detalle distintivo: {thiefTraitLower}",
+      "8": "🧩⚡ *PISTA 8/{maxClues} — Se cae una coartada*\n*{thirdName}* aclara un detalle clave: el nerviosismo de *{herringName}* venía de su secreto («{herringSecret}»), pero quien realmente sabía manejar el cierre sin ruido encaja con el perfil de *{thiefRole}* y además mostró su manía hace un momento ({thiefQuirkLower}).",
+      "9": "🛠️🎯 *PISTA 9/{maxClues} — El método*\nAl revisar la vitrina con buena luz queda claro cómo se hizo: el culpable *{thiefMethod}* Muy pocos invitados tienen ese acceso o habilidad, y alguien asegura haber oído mencionar el secreto del sospechoso: «{thiefSecret}».",
+      "10": "🏆💎 *PISTA 10/{maxClues} — La prueba decisiva*\nAntes de abrir la votación, todo encaja: el rastro de «{thiefClueTrait}», la característica («{thiefTrait}») y la manía («{thiefQuirk}») apuntan a *{thiefName}*. Y un rumor final señala que {itemName} sigue en {locationName}… posiblemente cerca de *{hidingSpotShort}…*"
+    }
+  },
+  "desvioWords": [
+    "cava",
+    "campanadas",
+    "terciopelo",
+    "brindis",
+    "vitrina",
+    "uvas",
+    "espejo",
+    "balcón"
+  ],
+  "humoWords": [
+    "lluvia",
+    "niebla",
+    "copas",
+    "candela",
+    "susurro",
+    "penumbra",
+    "música",
+    "crepúsculo"
+  ]
+}
